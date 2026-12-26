@@ -169,7 +169,7 @@ STATES: dict[str, tuple[str, Callable[[Page], None] | None]] = {
     "list-flash": ("book/list", flash),
 }
 VARIANTS = ["light", "dark", "light-mobile", "dark-mobile"]
-THEMES = ["core"]
+THEMES = ["basecoat", "core"]
 # Browsers at a time. More of them get so slow that pages time out.
 WORKERS = 4
 BROWSERS = ["chromium", "firefox", "webkit"]
@@ -192,7 +192,7 @@ def main() -> None:
     parser.add_argument("--axe", action="store_true")
     parser.add_argument("--variant", choices=VARIANTS, help="one part of one variant in this process")
     parser.add_argument("--part", type=int, default=0)
-    parser.add_argument("--theme", choices=THEMES, default=THEMES[0])
+    parser.add_argument("--theme", choices=THEMES, default=THEMES[0], help="`core`: Tabler, to compare")
     parser.add_argument("--browser", choices=BROWSERS, default="chromium")
     options = parser.parse_args()
     options.out.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,23 @@
+{% extends "@core/base.html" %}
+{% block head_meta %}
+    {{ super() }}
+    <script src="{{ static_url(request, 'js/theme-init.js', v=theme_config.version) }}"></script>
+{% endblock %}
+{% block core_css %}
+    {# Tabler's stylesheets are left out. The first file sets the order of the cascade layers. #}
+    <link rel="stylesheet"
+          href="{{ static_url(request, 'css/styles/' ~ theme_config.style ~ '.css', v=theme_config.version) }}">
+    <link rel="stylesheet"
+          href="{{ static_url(request, 'css/tokens.css', v=theme_config.version) }}">
+    <link rel="stylesheet"
+          href="{{ static_url(request, 'css/theme.css', v=theme_config.version) }}">
+{% endblock %}
+{# Nothing is loaded from another server: Geist if the computer has it, otherwise the font of the system. #}
+{% block fonts %}{% endblock %}
+{% block core_inline_css %}{% endblock %}
+{% block core_js %}
+    {{ super() }}
+    <script src="{{ static_url(request, 'js/shell.js', v=theme_config.version) }}"></script>
+    <script src="{{ static_url(request, 'js/vendor/basecoat.min.js', v=theme_config.version) }}"></script>
+    <script src="{{ static_url(request, 'js/vendor/sidebar.min.js', v=theme_config.version) }}"></script>
+{% endblock %}

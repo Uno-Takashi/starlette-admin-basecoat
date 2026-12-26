@@ -1,0 +1,63 @@
+/* Tokens. First those that Basecoat does not have, and a stronger grey for text; then Tabler's names for the tokens of
+   this theme, the only thing that `tabler-compat.css` and the stylesheets of core read.
+
+   In no layer, as the tokens of Basecoat. */
+:root {
+  --muted-foreground: oklch(0.53 0 0);
+  --destructive-text: color-mix(in oklab, var(--destructive) 85%, black);
+  --success: oklch(0.45 0.12 152);
+  --warning: oklch(0.47 0.11 62);
+  --info: oklch(0.46 0.16 255);
+  --header-height: 3.5rem;
+}
+.dark {
+  --muted-foreground: oklch(0.74 0 0);
+  --destructive-text: var(--destructive);
+  --success: oklch(0.8 0.15 152);
+  --warning: oklch(0.83 0.14 80);
+  --info: oklch(0.78 0.12 250);
+}
+
+:root {
+  --tblr-body-color: var(--foreground);
+  --tblr-body-bg: var(--background);
+  --tblr-secondary-color: var(--muted-foreground);
+  --tblr-bg-surface: var(--card);
+  --tblr-bg-surface-secondary: var(--muted);
+  --tblr-bg-forms: var(--card);
+  --tblr-active-bg: var(--accent);
+  --tblr-border-width: 1px;
+  --tblr-border-color: var(--border);
+  --tblr-border-color-translucent: var(--border);
+  --tblr-border-color-active: var(--input);
+  /* Some styles have pills for fields. On an editor or a picture such a corner is too round. */
+  --tblr-border-radius: min(var(--control-radius), 0.75rem);
+  --tblr-border-radius-sm: calc(min(var(--control-radius), 0.75rem) * 0.75);
+  --tblr-border-radius-lg: var(--popover-radius);
+  --tblr-control-height: var(--control-height);
+  --tblr-control-font-size: var(--control-font-size);
+  --tblr-focus-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  --tblr-focus-border-color: var(--ring);
+  --tblr-link-color: var(--primary);
+
+  --tblr-primary: var(--primary);
+  --tblr-primary-fg: var(--primary-foreground);
+  --tblr-secondary: var(--muted-foreground);
+  --tblr-success: var(--success);
+  --tblr-warning: var(--warning);
+  --tblr-danger: var(--destructive-text);
+  --tblr-info: var(--info);
+
+  --tblr-font-weight-medium: 500;
+  --tblr-font-weight-bold: 600;
+  --tblr-box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tblr-box-shadow-dropdown: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tblr-box-shadow-modal: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tblr-table-hover-bg: var(--accent);
+  --tblr-table-hover-color: var(--foreground);
+}
+.dark {
+  --tblr-bg-forms: color-mix(in oklab, var(--card), var(--foreground) 5%);
+  /* An accent that carries white text is too dark for text on a dark card. */
+  --tblr-link-color: color-mix(in oklab, var(--primary) 65%, white);
+}

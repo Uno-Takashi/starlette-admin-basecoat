@@ -3,15 +3,18 @@
 import json
 import re
 from pathlib import Path
+from typing import get_args
 
 import pytest
 
 import starlette_admin_basecoat
 from starlette_admin_basecoat.icons import LUCIDE
+from starlette_admin_basecoat.theme import Style
 
 ROOT = Path(__file__).parents[2]
 STATIC = Path(starlette_admin_basecoat.__file__).parent / "static"
-STYLES = ["vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]
+STYLES = get_args(Style)
+OWN = ["tokens.css", "theme.css"]
 
 
 def read(name: str) -> str:
@@ -23,6 +26,12 @@ def test_a_style_is_complete(style):
     css = read(f"css/styles/{style}.css")
     assert "@layer properties, theme, base, compat, basecoat, compat-utilities, admin;" in css
     assert not re.findall(r"url\((?!.?data:)", css), "It refers to a file that is not in the package"
+    # A token with a fallback may be missing.
+    used = {token for name in OWN for token in re.findall(r"var\((--(?!tblr-|_)[\w-]+)\)", read(f"css/{name}"))}
+    defined = {
+        token for text in [css, *(read(f"css/{name}") for name in OWN)] for token in re.findall(r"(--[\w-]+):", text)
+    }
+    assert used - defined == set()
 
 
 def test_the_scripts_do_not_look_for_a_source_map():
