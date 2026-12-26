@@ -1,0 +1,17 @@
+{
+  "name": "starlette-admin-basecoat-frontend",
+  "private": true,
+  "type": "module",
+  "description": "Builds the assets that ship inside the Python package.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "4.3.5",
+    "basecoat-css": "1.5.2",
+    "lucide-static": "1.96.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5"
+  }
+}

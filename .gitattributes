@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Built by frontend/build.mjs.
+src/starlette_admin_basecoat/static/css/styles/*.css linguist-generated -diff
+src/starlette_admin_basecoat/static/css/lucide.css linguist-generated -diff
+src/starlette_admin_basecoat/static/js/vendor/*.js linguist-generated -diff
+src/starlette_admin_basecoat/domain/_palettes.py linguist-generated
+frontend/package-lock.json linguist-generated
+uv.lock linguist-generated
