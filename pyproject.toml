@@ -39,6 +39,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.entry-points."starlette_admin.themes"]
+basecoat = "starlette_admin_basecoat:BasecoatTheme"
+
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/starlette-admin-basecoat/tree/main/docs"
 Changelog = "https://github.com/Uno-Takashi/starlette-admin-basecoat/blob/main/CHANGELOG.md"

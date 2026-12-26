@@ -1,6 +1,7 @@
 """An application with every page of starlette-admin.
 
 uv run python example/app.py    # http://localhost:8000/admin/, user "admin", password "admin"
+STYLE=nova uv run python example/app.py
 """
 
 from __future__ import annotations
@@ -43,6 +44,8 @@ from starlette_admin.i18n import I18nConfig, TimezoneConfig
 from starlette_admin.theme import BaseTheme
 from starlette_admin.types import RowActionsDisplayType
 from starlette_admin.widgets import CardRowWidget, ColumnWidget, StatWidget, TableWidget
+
+from starlette_admin_basecoat import BasecoatTheme
 
 # Every language of starlette-admin.
 LANGUAGES = ["en", "de", "fr", "pt", "ru", "tr", "zh", "zh_Hant"]
@@ -269,6 +272,10 @@ async def dashboard(request: Request) -> ColumnWidget:
     )
 
 
+def theme_from_environment() -> BasecoatTheme:
+    return BasecoatTheme(style=os.environ.get("STYLE", "vega"))
+
+
 def build_app(theme: BaseTheme | None = None) -> Starlette:
     add_demo_data()
     app = Starlette(routes=[Route("/", lambda request: RedirectResponse("/admin/"))])
@@ -276,7 +283,7 @@ def build_app(theme: BaseTheme | None = None) -> Starlette:
         engine,
         title="Basecoat Library",
         secret_key="only-for-this-demo",
-        theme=theme,
+        theme=theme or theme_from_environment(),
         i18n_config=I18nConfig(language_switcher=LANGUAGES),
         timezone_config=TimezoneConfig(timezone_switcher=["UTC", "Europe/Berlin", "Asia/Tokyo", "America/New_York"]),
         index_view=CustomView(menu_label="Home", icon="lu lu-house", path="/", widget=dashboard),

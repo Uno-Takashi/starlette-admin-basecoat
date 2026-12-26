@@ -1,0 +1,289 @@
+/* What belongs to Basecoat's design and is not in its stylesheet: the shell, the login page, plain elements, and where
+   Basecoat's rules meet the markup of core. The rules of Basecoat itself are in `styles/`. */
+
+/* ---- Text. Basecoat takes the looks of all elements away, and core writes texts without classes ---- */
+@layer base {
+  main,
+  .modal-body {
+    :is(h1, h2, h3, h4, h5, h6) {
+      font-weight: 600;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: 1.5rem;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      font-size: 1.25rem;
+    }
+    h3 {
+      font-size: 1.125rem;
+    }
+    h4 {
+      font-size: 1rem;
+    }
+    :is(p, ul, ol, pre, blockquote, dl, h2, h3, h4) + :is(p, ul, ol, pre, blockquote, dl, table, h2, h3, h4) {
+      margin-block-start: 0.75rem;
+    }
+    :is(ul, ol) {
+      padding-inline-start: 1.25rem;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    a:not([class]) {
+      color: var(--tblr-link-color);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    code {
+      padding: 0.125rem 0.375rem;
+      font-size: 0.8125rem;
+      background-color: var(--muted);
+      border-radius: 0.25rem;
+    }
+    pre {
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      background-color: var(--muted);
+      border-radius: var(--control-radius);
+
+      > code {
+        padding: 0;
+        background: none;
+      }
+    }
+    blockquote {
+      padding-inline-start: 1rem;
+      color: var(--muted-foreground);
+      border-inline-start: 2px solid var(--border);
+    }
+    dt {
+      font-weight: 500;
+    }
+  }
+  /* So that a field with an error, which the browser scrolls to, is not behind the top bar */
+  html {
+    scroll-padding-block-start: calc(var(--header-height) + 2.5rem);
+  }
+}
+
+/* ---- What a style of Basecoat may leave out ---- */
+@layer compat {
+  :root {
+    --control-radius: 0px;
+  }
+}
+
+@layer admin {
+  /* ---- The page ---- */
+  .skip-link {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 50;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--control-radius);
+
+    &:not(:focus) {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+  }
+  :root:not(.dark) .dark-only,
+  :root.dark .light-only {
+    display: none;
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 100svh;
+  }
+  main {
+    flex: 1;
+    inline-size: 100%;
+    max-inline-size: 90rem;
+    margin-inline: auto;
+    padding: 1rem;
+    font-size: 0.875rem;
+    outline: none;
+
+    @media (width >= 48rem) {
+      padding: 1.5rem;
+    }
+  }
+  .page-top {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    block-size: var(--header-height);
+    padding-inline: 1rem;
+    background-color: color-mix(in oklab, var(--background) 90%, transparent);
+    border-block-end: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .header-tools {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+
+    @media (width < 48rem) {
+      .btn > span:not(.avatar) {
+        display: none;
+      }
+    }
+  }
+  .user-button {
+    border-radius: 50%;
+
+    > .avatar {
+      inline-size: 100%;
+      block-size: 100%;
+      color: var(--primary-foreground);
+      background-color: var(--primary);
+    }
+  }
+  .user-name {
+    padding: 0.375rem 0.5rem;
+    margin-block-end: 0.25rem;
+    font-weight: 500;
+    border-block-end: 1px solid var(--border);
+  }
+  [data-theme-choice][aria-pressed="true"] {
+    font-weight: 500;
+    background-color: var(--accent);
+  }
+
+  /* ---- Sidebar. Its look is Basecoat's ---- */
+  .brand {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    block-size: 2.5rem;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: var(--control-radius);
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--sidebar-ring);
+    }
+  }
+  .brand-logo {
+    max-block-size: 2rem;
+  }
+  /* It is always "expanded" on a wide window, which is not worth a mark. */
+  [data-sidebar-toggle][aria-expanded="true"]:not(:hover) {
+    background-color: transparent;
+  }
+  .sidebar > nav li > :is(a, details > summary) > i {
+    --fa-width: 1rem;
+
+    inline-size: 1rem;
+    block-size: 1rem;
+    font-size: 1rem;
+    line-height: 1;
+    text-align: center;
+
+    &:not(.lu) {
+      font-size: 0.8125rem;
+    }
+  }
+  /* The state is known before the scripts run, so the page does not jump. */
+  .sidebar:not([data-sidebar-initialized]) {
+    @media (width < 48rem) {
+      display: none;
+    }
+    html[data-sidebar="closed"] & {
+      display: none;
+
+      & + * {
+        margin-inline: 0;
+      }
+    }
+  }
+  html:not([data-ready]) :is(.sidebar > nav, .sidebar + *) {
+    transition: none;
+  }
+  /* Login and error pages */
+  .page:not(.sidebar + *) [data-sidebar-toggle] {
+    display: none;
+  }
+
+  /* ---- Titles: core writes heading and breadcrumbs in one row, Basecoat has the breadcrumbs above ---- */
+  .page-header > .d-flex {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 0.5rem;
+    margin-block-end: 1rem;
+  }
+  .card-title {
+    font-size: 1rem;
+  }
+
+  /* ---- Login ---- */
+  .login {
+    display: grid;
+    gap: 1.5rem;
+    max-inline-size: 24rem;
+    margin: 8svh auto 0;
+
+    > .card {
+      display: grid;
+      gap: 1rem;
+      padding: 1.5rem;
+
+      > h1 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-align: center;
+      }
+      > .alert {
+        margin: 0;
+      }
+    }
+  }
+  .login-logo {
+    max-block-size: 3rem;
+    margin-inline: auto;
+  }
+  .login-title {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .password-field {
+    position: relative;
+
+    > input {
+      padding-inline-end: calc(var(--control-height) + 0.25rem);
+    }
+    > button {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0.125rem;
+      margin-block: auto;
+
+      &[aria-pressed="false"] > :last-child,
+      &[aria-pressed="true"] > :first-child {
+        display: none;
+      }
+    }
+  }
+}
