@@ -42,9 +42,9 @@ VS Code forwards the port of the container. Without VS Code, run the command out
 The browser tests go through 32 states of the pages, light and dark, on a wide window and on a phone, and check each
 with axe. Every test fails when a page reports an error in the console. More than four Firefoxes at once time out.
 
-CI runs on one Python and in Chromium only. Run nox and the two other browsers before a pull request that changes the
-look or the scripts. CI also looks for keys and tokens in the whole history with
-[gitleaks](https://github.com/gitleaks/gitleaks). To check before a push, run it outside the container:
+CI runs on one Python and in all three browsers. Run nox before a release and after a change of the dependencies. CI also
+looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check before a
+push, run it outside the container:
 
 ```bash
 docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose

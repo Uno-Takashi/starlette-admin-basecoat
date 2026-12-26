@@ -41,11 +41,11 @@ Options become CSS only after they were checked, so that no value can leave the 
 - Work happens in the Dev Container. Specifications live in `specs/` (Spec Kit).
 - Every change is a small pull request with one topic. It is merged when CI is green.
 - One responsibility per function. Comments are short and explain why, not what was changed.
-- CI runs on Linux and stays short: lint, tests and Chromium. Firefox and WebKit run locally.
+- CI runs on Linux and stays short: lint, the tests on one Python, and the browser tests in Chromium, Firefox and WebKit.
 
 ## Governance
 
 This constitution takes precedence over other conventions in the repository. Amendments are made in this file with a
 version bump (major: a principle is removed or redefined; minor: one is added; patch: wording).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-26 | **Last Amended**: 2026-12-26
+**Version**: 1.0.1 | **Ratified**: 2026-12-26 | **Last Amended**: 2026-12-27
