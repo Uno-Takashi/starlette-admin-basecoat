@@ -37,5 +37,6 @@ tests/                               # unit, pages, browser
 5. Widgets and fields
 6. Options, colours and the eight styles
 7. Browser tests
-8. Documentation
-9. Release workflow and skills
+8. Every Python, the lowest versions and the wheel, with nox
+9. Documentation
+10. Release workflow and skills
