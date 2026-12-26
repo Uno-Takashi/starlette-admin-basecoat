@@ -12,6 +12,10 @@ promises.
 - The files of the theme are in a folder of their own, `static/starlette_admin_basecoat/`. A `css/theme.css` in the
   `static_dir` of an application does not replace the theme's any more
 
+### Removed
+
+- The entry point `starlette_admin.themes`. starlette-admin does not read it
+
 ### Fixed
 
 - The menu for the colour scheme also works in browsers that refuse to store the choice. It then lasts until the next

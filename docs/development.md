@@ -43,11 +43,12 @@ searching in a list need a server. CI publishes the same folder to
 | `uv run pytest -n0 -k name` | One test, without parallel processes, for debugging |
 | `uv run pytest tests/e2e -n 4 --dist load` | The browser tests in Chromium |
 | `E2E_BROWSER=firefox uv run pytest tests/e2e -n 4 --dist load` | In another browser: `firefox` or `webkit`, the engine of Safari |
-| `uv run nox` | Every supported Python, the lowest versions and the wheel, against the built package |
+| `uv run nox` | Every supported Python, the lowest versions, the wheel and the source archive |
 | `uv run nox -s tests-3.14` | One Python |
 | `uv run nox -s lowest` | The lowest versions that `pyproject.toml` allows |
 | `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
 | `uv run nox -s package` | The wheel with nothing but starlette-admin |
+| `uv run nox -s sdist` | The tests in the unpacked source archive |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
 
 The browser tests go through 32 states of the pages, light and dark, on a wide window and on a phone, and check each

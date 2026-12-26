@@ -5,7 +5,7 @@
 
 import asyncio
 import re
-from importlib.metadata import entry_points, metadata
+from importlib.metadata import metadata
 
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
@@ -56,8 +56,6 @@ async def get(app: Starlette, address: str) -> tuple[int, bytes]:
 
 def check_installation() -> None:
     assert "site-packages" in starlette_admin_basecoat.__file__, "Not the installed package"
-    [theme] = entry_points(group="starlette_admin.themes", name="basecoat")
-    assert theme.load() is starlette_admin_basecoat.BasecoatTheme
     description = metadata(NAME)["Description"]
     assert "](https://" in description
     assert not re.search(r"\]\((?!http)", description), "The page on PyPI has a link into the repository"
