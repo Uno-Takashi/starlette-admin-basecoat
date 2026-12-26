@@ -23,7 +23,7 @@ def blocks(file: Path) -> set[str]:
 
 
 def class_names(stylesheet: str) -> set[str]:
-    css = (THEME.parent / "static/css" / stylesheet).read_text(encoding="utf-8")
+    css = (THEME.parent / "static/starlette_admin_basecoat/css" / stylesheet).read_text(encoding="utf-8")
     without_texts = re.sub(r"/\*.*?\*/|\"[^\"]*\"|'[^']*'", "", css, flags=re.S)
     return set(re.findall(r"\.(-?[a-zA-Z_][\w-]*)", without_texts))
 
