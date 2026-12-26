@@ -56,8 +56,9 @@ whichever has a contrast of at least 4.5:1.
 The tokens are the CSS variables of [Basecoat](https://basecoatui.com/customization/), without the two dashes:
 `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`,
 `secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`,
-`input`, `ring`, and those of the sidebar, such as `sidebar`, `sidebar-foreground` and `sidebar-accent`. The theme adds
-`destructive-text`, `success`, `warning` and `info`.
+`input`, `ring`, `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`, `sidebar-accent`,
+`sidebar-accent-foreground`, `sidebar-border` and `sidebar-ring`. The theme adds `destructive-text`, `success`, `warning`
+and `info`.
 
 A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on.
 
