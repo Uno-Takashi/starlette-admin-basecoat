@@ -158,10 +158,19 @@
     border: 0;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
     opacity: 0.6;
+    /* The picture is a background, which paper and forced colours leave out. */
+    print-color-adjust: exact;
 
     &:hover {
       background: currentColor;
       opacity: 1;
+    }
+    @media (forced-colors: active) {
+      &,
+      &:hover {
+        background: ButtonText;
+        forced-color-adjust: none;
+      }
     }
   }
 
@@ -182,7 +191,8 @@
 
     &:focus {
       border-color: var(--tblr-focus-border-color);
-      outline: 0;
+      /* Forced colours show this line, and no shadow. */
+      outline: 2px solid transparent;
       box-shadow: 0 0 0 3px var(--tblr-focus-ring-color);
     }
     &::placeholder {
@@ -312,6 +322,19 @@
       }
       &:dir(rtl)::after {
         translate: -1rem;
+      }
+    }
+  }
+  /* Forced colours leave out the backgrounds that tell on from off. The browser's own box wins over that of any theme. */
+  @media (forced-colors: active) {
+    .form-check-input {
+      appearance: auto !important;
+      inline-size: 1.125rem !important;
+      block-size: 1.125rem !important;
+
+      &::before,
+      &::after {
+        display: none !important;
       }
     }
   }
@@ -485,6 +508,10 @@
   .text-bg-danger {
     background-color: var(--tblr-danger);
   }
+  /* Paper leaves out a background, and with it what a light text or a checkbox needs to be seen. */
+  :is(.btn, .badge, .avatar, .form-check-input) {
+    print-color-adjust: exact;
+  }
 
   /* ---- Parts that Tabler's scripts open ---- */
   .fade {
@@ -513,6 +540,12 @@
     background: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
     opacity: 0.6;
+    print-color-adjust: exact;
+
+    @media (forced-colors: active) {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
   }
   .dropdown-menu {
     position: absolute;
@@ -912,7 +945,7 @@
   .row:is(.row-cards, [class*=" g-"]) {
     row-gap: var(--_g);
   }
-  .row-deck > * {
+  .row-deck > :is(.col, [class*="col-"]) {
     display: flex;
     align-items: stretch;
 
@@ -1027,7 +1060,7 @@
 
 }
 
-/* ---- Spans that `Breakpoints` of a widget can ask for ---- */
+/* ---- Columns with a width of their own from a width of the window on ---- */
 @layer compat {
   .col-1 { --_n: 1; } .col-2 { --_n: 2; } .col-3 { --_n: 3; } .col-4 { --_n: 4; }
   .col-5 { --_n: 5; } .col-6 { --_n: 6; } .col-7 { --_n: 7; } .col-8 { --_n: 8; }

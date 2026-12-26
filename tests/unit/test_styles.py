@@ -22,8 +22,8 @@ def test_only_tokens_of_tabler_are_read(name):
     assert not {token for token in used if not token.startswith(("--tblr-", "--_"))}
 
 
-def test_every_token_is_defined():
-    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)", read(name))}
+def test_every_token_without_a_fallback_is_defined():
+    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)\s*\)", read(name))}
     assert used - set(re.findall(r"(--tblr-[\w-]+)\s*:", read("tokens.css"))) == set()
 
 
@@ -36,7 +36,9 @@ def test_no_colour_is_written_down(name):
 
 
 def test_the_order_of_the_layers():
-    """The stylesheet of an application is in no layer, so it wins without `!important`."""
-    layers = re.compile(r"^@layer ([\w-]+) \{", re.M)
-    assert set(layers.findall(read("tabler-compat.css"))) == {"compat", "compat-utilities"}
-    assert set(layers.findall(read("theme.css"))) == {"base", "compat", "basecoat", "admin"}
+    """The first time that a page names a layer decides about its place."""
+    files = ["styles/vega", "tokens", "tabler-compat", "theme", "lucide"]
+    css = "".join(read(f"{name}.css") for name in files)
+    names = [name.strip() for group in re.findall(r"@layer ([\w,. -]+)[{;]", css) for name in group.split(",")]
+    order = ["properties", "theme", "base", "compat", "basecoat", "compat-utilities", "admin"]
+    assert [name for name in dict.fromkeys(names) if name in order] == order
