@@ -205,6 +205,19 @@
   }
 }
 
+/* ---- Select2 is in no layer. Its field looks like the others ---- */
+:root .select2-container--default.select2-container {
+  .select2-selection {
+    background-color: var(--control-background);
+    border-radius: var(--control-radius);
+    border-color: var(--control-border);
+    border-block-end-color: var(--control-border-bottom, var(--control-border));
+  }
+  .select2-selection--single .select2-selection__rendered {
+    padding-inline-start: var(--control-padding);
+  }
+}
+
 @layer admin {
   /* ---- The page ---- */
   .skip-link {
