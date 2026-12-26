@@ -120,3 +120,37 @@ uv run python scripts/screenshot.py artifacts/core --theme core --axe    # Table
 1. Change the version in `frontend/package.json`, `npm --prefix frontend install`, and build. The build stops at an entry
    of the class map that matches nothing any more.
 2. Take screenshots of every style (`STYLE=nova ...`) before and after, and look at them.
+
+## A release
+
+`.github/workflows/release.yml` publishes to PyPI. It uses
+[trusted publishing](https://docs.pypi.org/trusted-publishers/), so there is no token to keep. PyPI has to know the workflow
+once: under [*Publishing*](https://pypi.org/manage/account/publishing/) in the account, add a pending publisher.
+
+| Field | Value |
+|---|---|
+| PyPI Project Name | `starlette-admin-basecoat` |
+| Owner | `Uno-Takashi` |
+| Repository name | `starlette-admin-basecoat` |
+| Workflow name | `release.yml` |
+| Environment name | `pypi` |
+
+For trials, do the same on [TestPyPI](https://test.pypi.org/manage/account/publishing/) with the environment `testpypi`.
+
+1. Every pull request adds what users notice to `CHANGELOG.md`, under `## Unreleased`. This text becomes the notes of the
+   release.
+2. When CI on `main` has passed, open *Actions*, *Release*, *Run workflow* on GitHub, and choose the next version:
+
+   | Choice | 1.2.3 becomes | For |
+   |---|---|---|
+   | `patch` | 1.2.4 | Fixes |
+   | `minor` | 1.3.0 | Something new |
+   | `major` | 2.0.0 | Users have to change something |
+
+   The same from a terminal: `gh workflow run release.yml -f bump=minor -f target=PyPI`. With the target `nowhere` it is a
+   rehearsal that only builds and checks, and `TestPyPI` is for trials.
+
+The workflow writes the version into `src/starlette_admin_basecoat/__init__.py`, dates the entry of the changelog, builds the
+package and installs it in an empty environment. Then it commits and tags the version on `main`, uploads the files to
+PyPI and publishes the release on GitHub. Up to the commit nothing has changed, so a run that stops there can simply be
+started again. After it, use *Re-run failed jobs*. A version on PyPI cannot be replaced, only followed by the next one.
