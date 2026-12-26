@@ -1,17 +1,16 @@
 # The files that several themes share
 
-`tabler-compat.css` and `widgets-compat.css` style the templates of starlette-admin without
-Tabler's stylesheet. They come from
-[starlette-admin-oat](https://github.com/Uno-Takashi/starlette-admin-oat) and know nothing of Basecoat: all their values
-are `--tblr-*` tokens, which `tokens.css` defines. What only Basecoat needs is in `theme.css`.
+`tabler-compat.css` and `widgets-compat.css` style the templates of starlette-admin without Tabler's stylesheet. They
+know nothing of Basecoat: all their values are `--tblr-*` tokens, which `tokens.css` defines. What only Basecoat needs is
+in `theme.css`. Tests keep this up.
 
-These are all the changes that this theme made to them. Each one also works for a theme that uses the files as they were.
+The same two files are in [starlette-admin-oat](https://github.com/Uno-Takashi/starlette-admin-oat) and
+[starlette-admin-beercss](https://github.com/Uno-Takashi/starlette-admin-beercss), so a change of one belongs into all of them.
 
-| File | Change | Reason |
-|---|---|---|
-| `tabler-compat.css` | The utilities (`.mb-0`, `.p-2`, `.d-flex` ...) are in a layer of their own, `compat-utilities`, after `compat` | A theme with rules for the components puts them between the two. In one layer the theme would win over the utilities, and `card-body p-0` would have a padding |
-| `tabler-compat.css` | The rules for icons in `.btn` and `.dropdown-item` moved into the new layer | They have to win over `.me-2` on the icon |
-| `widgets-compat.css` | Height and text size of a Select2 field are `var(--tblr-control-height, 2.25rem)` and `var(--tblr-control-font-size, 0.875rem)` | The styles of Basecoat have fields of 28 to 40 pixels with texts of 12 to 16, and a Select2 field stands next to them |
+## For a theme on another library
 
-A theme that does not name `compat-utilities` in its own order of layers gets it right after `compat`, because the file
-declares the two in this order.
+- It defines every token that the files read without a fallback. `--tblr-control-height` and `--tblr-control-font-size`
+  have one, for fields that are not 2.25rem high.
+- `tabler-compat.css` has the layers `compat` and, for the utilities such as `mb-0` and `p-2`, `compat-utilities`. Rules
+  for the components go between the two, so that `card-body p-0` has no padding. A theme that declares the order of its
+  layers has to name both.
