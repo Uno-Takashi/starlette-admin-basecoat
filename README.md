@@ -17,12 +17,13 @@ applications, in the design of [Basecoat](https://basecoatui.com), which brings 
   Portuguese, Russian and Turkish.
 - **Tested versions.** starlette-admin 1.0.5 on Python 3.11 to 3.15.
 
+**[Look at the preview](https://uno-takashi.github.io/starlette-admin-basecoat/)**: the example as static pages, in all
+languages, light and dark. Saving and running actions need a server, so they do nothing there.
+
 ## Installation
 
-**Not released yet.** Install it from this repository:
-
 ```bash
-pip install git+https://github.com/Uno-Takashi/starlette-admin-basecoat
+pip install starlette-admin-basecoat
 ```
 
 Give the theme to the admin:
