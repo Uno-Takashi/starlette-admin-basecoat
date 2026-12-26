@@ -1,7 +1,7 @@
 """An application with every page of starlette-admin.
 
 uv run python example/app.py    # http://localhost:8000/admin/, user "admin", password "admin"
-STYLE=nova uv run python example/app.py
+STYLE=nova ACCENT=teal BASE=slate uv run python example/app.py
 """
 
 from __future__ import annotations
@@ -273,7 +273,8 @@ async def dashboard(request: Request) -> ColumnWidget:
 
 
 def theme_from_environment() -> BasecoatTheme:
-    return BasecoatTheme(style=os.environ.get("STYLE", "vega"))
+    names = ("style", "accent", "base", "radius")
+    return BasecoatTheme(**{name: os.environ[name.upper()] for name in names if name.upper() in os.environ})
 
 
 def build_app(theme: BaseTheme | None = None) -> Starlette:
