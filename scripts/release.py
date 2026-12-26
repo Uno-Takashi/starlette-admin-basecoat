@@ -19,7 +19,7 @@ NOTES = """{entry}
 pip install {name}
 ```
 
-[Documentation](https://github.com/Uno-Takashi/{name}/tree/v{version}/docs)
+[Preview](https://uno-takashi.github.io/{name}/) · [Documentation](https://github.com/Uno-Takashi/{name}/tree/v{version}/docs)
 """
 
 

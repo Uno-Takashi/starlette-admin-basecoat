@@ -43,6 +43,7 @@ classifiers = [
 basecoat = "starlette_admin_basecoat:BasecoatTheme"
 
 [project.urls]
+Preview = "https://uno-takashi.github.io/starlette-admin-basecoat/"
 Documentation = "https://github.com/Uno-Takashi/starlette-admin-basecoat/tree/main/docs"
 Changelog = "https://github.com/Uno-Takashi/starlette-admin-basecoat/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/starlette-admin-basecoat"
