@@ -1,0 +1,91 @@
+# Options
+
+```python
+from starlette_admin_basecoat import BasecoatTheme
+
+theme = BasecoatTheme(
+    style="nova",
+    accent="teal",
+    base="slate",
+    radius="0.5rem",
+    tokens={"light": {"primary": "#0f766e"}},
+    color_scheme="auto",
+)
+```
+
+| Option | Meaning |
+|---|---|
+| `style` | One of the eight styles of Basecoat, `"vega"` by default |
+| `accent` | The colour of buttons, links and marks: a name from the list below |
+| `base` | The colour of backgrounds, text and borders: a name from the list, usually a grey |
+| `radius` | The corners, as a CSS length: `"0"`, `"6px"`, `"0.5rem"` |
+| `tokens` | Single tokens for `"light"` and `"dark"`. They win over `accent` and `base` |
+| `color_scheme` | `"auto"`: each user chooses between light, dark and the system. `"light"` or `"dark"`: fixed, without the menu |
+
+Without options the theme has the style and the colours that Basecoat has by default. A value that is not known, or not
+safe in a stylesheet, raises a `ThemeError` when the application starts.
+
+## Styles
+
+A style sets sizes, spaces, corners and shadows. The colours are the same in all of them.
+
+| Style | |
+|---|---|
+| `vega` | The well-known look of shadcn/ui |
+| `nova` | Like vega, with less space |
+| `maia` | Round and roomy, with filled fields |
+| `lyra` | Square, with small text |
+| `mira` | The most compact one |
+| `luma` | Round, with fields that have no border |
+| `sera` | Square, with capital letters and fields on a line |
+| `rhea` | Like luma, with less space |
+
+`radius` changes the corners of the styles that have round ones. The corners of `lyra` and `sera` stay square.
+
+## Colours
+
+The names are those of Tailwind CSS: `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`,
+`sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, and the greys `slate`, `gray`, `zinc`,
+`neutral`, `stone`, `mauve`, `olive`, `mist` and `taupe`.
+
+An accent uses step 600 of its scale in light mode and step 500 in dark mode. The text on it becomes light or dark,
+whichever has a contrast of at least 4.5:1.
+
+## Tokens
+
+The tokens are the CSS variables of [Basecoat](https://basecoatui.com/customization/), without the two dashes:
+`background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`,
+`secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`,
+`input`, `ring`, and those of the sidebar, such as `sidebar`, `sidebar-foreground` and `sidebar-accent`. The theme adds
+`destructive-text`, `success`, `warning` and `info`.
+
+A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on.
+
+## Icons
+
+The theme draws the icons of starlette-admin with [Lucide](https://lucide.dev/icons/). For your views, about 130 of
+them have a class:
+
+```python
+admin.add_view(ModelView(Book, icon="lu lu-book"))
+```
+
+The names are in [icons.txt](../frontend/icons.txt). Font Awesome, which starlette-admin brings along, still works:
+`icon="fa fa-users"`.
+
+To change single icons of starlette-admin, subclass the icon set:
+
+```python
+from starlette_admin_basecoat import BasecoatIcons, BasecoatTheme
+
+
+class ShopIcons(BasecoatIcons):
+    icons = {**BasecoatIcons.icons, "list.new": "lu lu-package"}
+
+
+class ShopTheme(BasecoatTheme):
+    def get_icon_set(self):
+        return ShopIcons()
+```
+
+`BasecoatClasses`, the class names for buttons, tables and dialogs, can be changed in the same way with `get_class_map`.

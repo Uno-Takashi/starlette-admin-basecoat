@@ -1,3 +1,18 @@
 # Changelog
 
+The format follows [Keep a Changelog](https://keepachangelog.com/), the versions follow
+[Semantic Versioning](https://semver.org/). Only a major version changes what the
+[public interface](https://github.com/Uno-Takashi/starlette-admin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
+promises.
+
 ## Unreleased
+
+The first version.
+
+- Theme for all pages of starlette-admin 1.0.5, on Basecoat 1.5.2, light and dark
+- The eight styles of Basecoat
+- Python 3.11 to 3.15
+- Chrome, Firefox and Safari
+- Options for the accent and base colours, the corner radius, single tokens and a fixed colour scheme
+- Lucide icons, also for the menu of an application
+- All languages of starlette-admin
