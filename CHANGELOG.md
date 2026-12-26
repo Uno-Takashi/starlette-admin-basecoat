@@ -12,6 +12,14 @@ promises.
 - The files of the theme are in a folder of their own, `static/starlette_admin_basecoat/`. A `css/theme.css` in the
   `static_dir` of an application does not replace the theme's any more
 
+### Fixed
+
+- The menu for the colour scheme also works in browsers that refuse to store the choice. It then lasts until the next
+  page
+- The menu shows the colour scheme that was chosen in another window, and a page that the browser kept ("Back") is up
+  to date again
+- On a phone the menu stays closed when the window was wider in between
+
 ## 0.1.0 (2026-12-26)
 
 The first version.
