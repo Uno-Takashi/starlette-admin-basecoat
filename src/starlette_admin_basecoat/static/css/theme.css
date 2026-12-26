@@ -478,3 +478,13 @@
     }
   }
 }
+
+/* ---- Users who asked their system for less motion. Outside of the layers, so that it covers all of them ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    transition-duration: 0s !important;
+  }
+}

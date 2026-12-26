@@ -117,3 +117,13 @@ def test_the_text_of_an_editor_has_the_colours_of_the_page(goto, scheme):
         const { color } = getComputedStyle(area.querySelector('iframe').contentDocument.body);
         return color === getComputedStyle(area).color;
     }""")
+
+
+@pytest.mark.parametrize("path", ["book/list", "book/edit?pk=1"])
+def test_nothing_moves_for_users_who_asked_for_that(goto, path):
+    page = goto(path)
+    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+    moving = """[...document.querySelectorAll('body *')]
+        .filter((element) => getComputedStyle(element).transitionDuration.split(', ').some((time) => time !== '0s'))
+        .map((element) => element.className)"""
+    assert page.evaluate(moving) == []
