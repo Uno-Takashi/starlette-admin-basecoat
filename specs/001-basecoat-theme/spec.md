@@ -38,7 +38,7 @@ Plugins, fields and custom views that were written for core's own theme are usab
 
 ### Edge Cases
 
-- JavaScript is switched off: the menu and the forms are usable.
+- JavaScript is switched off: on a wide window the menu and the forms are usable. On a phone the menu needs it.
 - An icon of FontAwesome in a view is still shown.
 - The wheel is installed without Node.js.
 
