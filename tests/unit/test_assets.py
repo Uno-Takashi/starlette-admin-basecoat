@@ -12,7 +12,7 @@ from starlette_admin_basecoat.icons import LUCIDE
 from starlette_admin_basecoat.theme import Style
 
 ROOT = Path(__file__).parents[2]
-STATIC = Path(starlette_admin_basecoat.__file__).parent / "static"
+STATIC = Path(starlette_admin_basecoat.__file__).parent / "static/starlette_admin_basecoat"
 STYLES = get_args(Style)
 OWN = ["tokens.css", "theme.css"]
 

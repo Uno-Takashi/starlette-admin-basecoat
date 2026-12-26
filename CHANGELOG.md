@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 [public interface](https://github.com/Uno-Takashi/starlette-admin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
 promises.
 
+## Unreleased
+
+### Changed
+
+- The files of the theme are in a folder of their own, `static/starlette_admin_basecoat/`. A `css/theme.css` in the
+  `static_dir` of an application does not replace the theme's any more
+
 ## 0.1.0 (2026-12-26)
 
 The first version.

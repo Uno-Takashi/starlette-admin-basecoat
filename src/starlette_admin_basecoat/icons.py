@@ -72,4 +72,7 @@ class BasecoatIcons(CoreIcons):
     icons = {**CoreIcons.icons, **{name: f"lu lu-{icon}" for name, icon in LUCIDE.items()}}
 
     def css_links(self, request: Request) -> list[str]:
-        return [*super().css_links(request), static_url(request, "css/lucide.css", v=__version__)]
+        return [
+            *super().css_links(request),
+            static_url(request, "starlette_admin_basecoat/css/lucide.css", v=__version__),
+        ]

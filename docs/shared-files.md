@@ -1,9 +1,9 @@
 # The files that several themes share
 
-`static/css/tabler-compat.css` and `static/css/widgets-compat.css` style the templates of starlette-admin without
+`tabler-compat.css` and `widgets-compat.css` style the templates of starlette-admin without
 Tabler's stylesheet. They come from
 [starlette-admin-oat](https://github.com/Uno-Takashi/starlette-admin-oat) and know nothing of Basecoat: all their values
-are `--tblr-*` tokens, which `static/css/tokens.css` defines. What only Basecoat needs is in `static/css/theme.css`.
+are `--tblr-*` tokens, which `tokens.css` defines. What only Basecoat needs is in `theme.css`.
 
 These are all the changes that this theme made to them. Each one also works for a theme that uses the files as they were.
 

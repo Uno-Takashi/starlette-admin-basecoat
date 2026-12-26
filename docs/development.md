@@ -95,8 +95,8 @@ src/starlette_admin_basecoat/
   classes.py      class names for the roles of starlette-admin
   icons.py        icons for the names of starlette-admin
   templates/      the shell, the login and the error page
-  static/css/     see "How it works"
-  static/js/      colour scheme before the page is drawn; sidebar and menus of the shell
+  static/…/css/   see "How it works"
+  static/…/js/    colour scheme before the page is drawn; sidebar and menus of the shell
   translations/   texts that starlette-admin does not have
 frontend/         the build: styles, icons, colour scales, licences
 ```
