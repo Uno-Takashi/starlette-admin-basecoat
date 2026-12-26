@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 [public interface](https://github.com/Uno-Takashi/starlette-admin-basecoat/blob/main/specs/001-basecoat-theme/contracts/public-api.md)
 promises.
 
-## Unreleased
+## 0.1.0 (2026-12-26)
 
 The first version.
 
