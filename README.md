@@ -19,10 +19,8 @@ applications, in the design of [Basecoat](https://basecoatui.com), which brings 
 
 ## Installation
 
-**Not released yet.** Install it from this repository:
-
 ```bash
-pip install git+https://github.com/Uno-Takashi/starlette-admin-basecoat
+pip install starlette-admin-basecoat
 ```
 
 Give the theme to the admin:
