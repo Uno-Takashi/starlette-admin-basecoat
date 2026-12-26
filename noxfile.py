@@ -12,6 +12,7 @@ nox.options.sessions = ["lint", "tests", "lowest", "package"]
 
 PYTHON = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 NEWEST = "3.14"
+WITHOUT_BROWSER = ("tests/unit", "tests/integration")
 
 
 def install(session: nox.Session, *groups: str, options: tuple[str, ...] = ()) -> None:
@@ -30,7 +31,7 @@ def tests(session: nox.Session) -> None:
     """Unit and integration tests, in parallel, against the built package."""
     install(session, "test")
     session.run(
-        *("pytest", "tests", "-m", "not e2e", "--cov", "--cov-report=", *session.posargs),
+        *("pytest", *WITHOUT_BROWSER, "--cov", "--cov-report=", *session.posargs),
         env={"COVERAGE_FILE": f".coverage.{session.python}"},
     )
 
@@ -39,7 +40,7 @@ def tests(session: nox.Session) -> None:
 def lowest(session: nox.Session) -> None:
     """The oldest versions that `pyproject.toml` allows."""
     install(session, "test", options=("--resolution=lowest-direct",))
-    session.run("pytest", "tests", "-m", "not e2e", *session.posargs)
+    session.run("pytest", *WITHOUT_BROWSER, *session.posargs)
 
 
 @nox.session(python=NEWEST)

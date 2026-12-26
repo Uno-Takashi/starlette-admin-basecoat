@@ -58,7 +58,7 @@ test = [
     "pytest>=9",
     "pytest-cov>=7",
     "pytest-xdist>=3.9",
-    "sqlalchemy>=2.0",
+    "sqlalchemy[asyncio]>=2.0",
     "starlette-admin[i18n,tinymce]",
     "uvicorn>=0.30",
 ]
