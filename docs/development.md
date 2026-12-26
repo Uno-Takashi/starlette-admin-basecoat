@@ -1,0 +1,122 @@
+# Development
+
+## Set up
+
+Everything runs in the Dev Container. It has uv, every supported Python, Node.js and the browsers.
+
+```bash
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . bash
+```
+
+In VS Code: "Reopen in Container". The commands below are run inside.
+
+## The example
+
+```bash
+uv run python example/app.py
+STYLE=nova ACCENT=teal BASE=slate RADIUS=0.5rem uv run python example/app.py
+```
+
+Open http://localhost:8000/admin/ and sign in as `admin` with the password `admin`. `app.py` is a library of books;
+`gallery.py` has the fields and widgets that the library does not need. Together they show every page, field and widget
+of starlette-admin.
+
+VS Code forwards the port of the container. Without VS Code, run the command outside the container; it needs only uv.
+
+## Tests
+
+| Command | |
+|---|---|
+| `uv run pytest -m "not e2e"` | Without a browser, in parallel with pytest-xdist |
+| `uv run pytest -n0 -k name` | One test, without parallel processes, for debugging |
+| `uv run pytest tests/e2e -n 4 --dist load` | The browser tests in Chromium |
+| `E2E_BROWSER=firefox uv run pytest tests/e2e -n 4 --dist load` | In another browser: `firefox` or `webkit`, the engine of Safari |
+| `uv run nox` | Every supported Python, the lowest versions and the wheel, against the built package |
+| `uv run nox -s tests-3.14` | One Python |
+| `uv run nox -s lowest` | The lowest versions that `pyproject.toml` allows |
+| `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
+| `uv run nox -s package` | The wheel with nothing but starlette-admin |
+| `uv run ruff check . && uv run ruff format --check .` | Style |
+
+The browser tests go through 32 states of the pages, light and dark, on a wide window and on a phone, and check each
+with axe. Every test fails when a page reports an error in the console. More than four Firefoxes at once time out.
+
+CI runs on one Python and in Chromium only. Run nox and the two other browsers before a pull request that changes the
+look or the scripts. CI also looks for keys and tokens in the whole history with
+[gitleaks](https://github.com/gitleaks/gitleaks). To check before a push, run it outside the container:
+
+```bash
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose
+```
+
+## Assets
+
+The styles, the icons, Basecoat's scripts, the colour scales and `THIRD_PARTY_NOTICES.md` are built from npm packages and
+committed, so that users need no Node.js.
+
+```bash
+npm --prefix frontend run build
+npm --prefix frontend run check   # fails when the committed files are out of date
+```
+
+Build after a change of a version in `frontend/package.json`, of `frontend/class-map.mjs`, `frontend/styles.mjs` or
+`frontend/icons.txt`, or of the icons in `src/starlette_admin_basecoat/icons.py`. `tokens.css`, `theme.css` and the two
+[shared files](shared-files.md) are written by hand and need no build.
+
+## Translations
+
+`src/starlette_admin_basecoat/translations/` contains only the texts that starlette-admin does not translate itself. Add
+new texts to every `admin.po` by hand and compile them:
+
+```bash
+uv run pybabel compile -d src/starlette_admin_basecoat/translations -D admin
+```
+
+A test names every text without a translation, and fails when a compiled file is out of date.
+
+## Architecture
+
+```text
+src/starlette_admin_basecoat/
+  domain/         rules in plain Python: colours, contrast, tokens
+  theme.py        BasecoatTheme, the class for `Admin(theme=...)`
+  classes.py      class names for the roles of starlette-admin
+  icons.py        icons for the names of starlette-admin
+  templates/      the shell, the login and the error page
+  static/css/     see "How it works"
+  static/js/      colour scheme before the page is drawn; sidebar and menus of the shell
+  translations/   texts that starlette-admin does not have
+frontend/         the build: styles, icons, colour scales, licences
+```
+
+`domain` does not import starlette-admin; a test makes sure of that. [How it works](how-it-works.md) describes the
+stylesheets and their order.
+
+## Changes
+
+Specifications are kept in `specs/`. Every change is a small pull request with an entry under `## Unreleased` in
+`CHANGELOG.md`. A new option needs a test and a line in these documents.
+
+If a change alters the look, screenshots belong to it as an artifact. The script takes the states of the browser tests:
+
+```bash
+uv run python scripts/screenshot.py artifacts/after --only list,edit
+uv run python scripts/screenshot.py artifacts/core --theme core --axe    # Tabler, to compare
+```
+
+## A new version of starlette-admin
+
+1. Allow it in `pyproject.toml`, `uv lock --upgrade-package starlette-admin && uv sync`, then run all tests. They fail
+   when a template has a new block, when the icons or roles have new names, and when the markup has a class name without a
+   style.
+2. `uv run python scripts/class_coverage.py` lists those class names. Give them Basecoat's rules in `class-map.mjs` or a
+   style in `tabler-compat.css`, or add them to `KNOWN` in the script when there is nothing to do.
+3. Take screenshots before and after, in light and dark, and look at them.
+4. Change the version in `README.md` and `docs/`.
+
+## A new version of Basecoat
+
+1. Change the version in `frontend/package.json`, `npm --prefix frontend install`, and build. The build stops at an entry
+   of the class map that matches nothing any more.
+2. Take screenshots of every style (`STYLE=nova ...`) before and after, and look at them.
