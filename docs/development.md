@@ -24,6 +24,17 @@ of starlette-admin.
 
 VS Code forwards the port of the container. Without VS Code, run the command outside the container; it needs only uv.
 
+## A preview without a server
+
+```bash
+uv run python scripts/build_preview.py build/preview
+```
+
+Open `build/preview/index.html` in a browser. It has the lists, forms and dashboards of the example as static pages, in
+eight languages. The first three objects of each list have pages (`--objects`). Saving, running actions, filters and
+searching in a list need a server. CI publishes the same folder to
+<https://uno-takashi.github.io/starlette-admin-basecoat/> once all tests on `main` have passed.
+
 ## Tests
 
 | Command | |
@@ -42,9 +53,9 @@ VS Code forwards the port of the container. Without VS Code, run the command out
 The browser tests go through 32 states of the pages, light and dark, on a wide window and on a phone, and check each
 with axe. Every test fails when a page reports an error in the console. More than four Firefoxes at once time out.
 
-CI runs on one Python and in Chromium only. Run nox and the two other browsers before a pull request that changes the
-look or the scripts. CI also looks for keys and tokens in the whole history with
-[gitleaks](https://github.com/gitleaks/gitleaks). To check before a push, run it outside the container:
+CI runs on one Python and in all three browsers. Run nox before a release and after a change of the dependencies. CI also
+looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check before a
+push, run it outside the container:
 
 ```bash
 docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose

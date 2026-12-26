@@ -16,8 +16,7 @@ Read `docs/development.md` and `.specify/memory/constitution.md` first; their ru
 - One small pull request per section, from a fresh `origin/main`. Never push to `main`.
 - **Merging**: `gh pr merge --merge` once every CI check is green. Never merge a red or undecided pull request.
 - Only versions that were published at least a day ago, like the `cooldown` of Dependabot.
-- CI stays on Linux, with one Python and Chromium. While the repository is private its minutes are limited, so the other
-  versions and browsers run in the Dev Container (§6).
+- CI stays on Linux, with one Python and the three browsers. The other versions of Python run in the Dev Container (§6).
 
 **The limits in `pyproject.toml` belong to the users.** Their lower limits do not rise because something newer exists.
 starlette-admin has an upper limit, because the theme depends on its templates; §7 raises it. Only `[dependency-groups]`
