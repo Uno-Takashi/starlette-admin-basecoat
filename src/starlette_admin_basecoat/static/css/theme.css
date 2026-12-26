@@ -73,10 +73,135 @@
   }
 }
 
-/* ---- What a style of Basecoat may leave out ---- */
+/* ---- What a style of Basecoat may leave out: it draws edges with a ring or with a border, and has its own heights ---- */
 @layer compat {
   :root {
     --control-radius: 0px;
+  }
+  :is(.card, .dropdown-menu, .popover, .modal-content) {
+    border-width: 0;
+  }
+  :is(.btn, .form-control, .form-select) {
+    min-block-size: 0;
+  }
+}
+
+@layer basecoat {
+  /* ---- Buttons ---- */
+  :is(.btn, .dropdown-item, .page-link, .nav-link):not(:disabled) {
+    cursor: pointer;
+  }
+  .btn.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  :is(.btn, .dropdown-item) > i {
+    font-size: 1rem;
+    line-height: 1;
+    text-align: center;
+  }
+  .btn-success {
+    --_tone: var(--success);
+  }
+  .btn-danger,
+  .btn-ghost-danger,
+  .btn-outline-danger {
+    --_tone: var(--destructive-text);
+  }
+  .btn:is(.btn-success, .btn-danger, .btn-ghost-danger, .btn-outline-danger) {
+    color: var(--_tone);
+  }
+  .btn.btn-success {
+    background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
+    border-color: transparent;
+  }
+  .btn:is(.btn-success, .btn-danger, .btn-ghost-danger, .btn-outline-danger):hover {
+    color: var(--_tone);
+    background-color: color-mix(in oklab, var(--_tone) 20%, transparent);
+  }
+  .page-link {
+    inline-size: auto;
+    min-inline-size: var(--control-height);
+    padding-inline: 0.5rem;
+  }
+  .pagination {
+    gap: 0.25rem;
+  }
+
+  /* ---- Fields ---- */
+  textarea.form-control {
+    block-size: auto;
+  }
+  .form-control-color {
+    inline-size: 3rem;
+  }
+  .form-select:is([multiple], [size]:not([size="1"])) {
+    block-size: auto;
+    background-image: none;
+  }
+  .col-form-label {
+    line-height: 1.25rem;
+  }
+  :is(.form-hint, .form-text, .invalid-feedback) {
+    font-size: 0.8125rem;
+  }
+  .invalid-feedback {
+    color: var(--destructive-text);
+  }
+
+  /* ---- Boxes ---- */
+  .card-header,
+  .card-footer {
+    padding: 0.75rem var(--card-padding);
+  }
+  .card-body {
+    padding: var(--card-padding);
+  }
+  .card-table :is(th, td) {
+    &:first-child {
+      padding-inline-start: var(--card-padding);
+    }
+    &:last-child {
+      padding-inline-end: var(--card-padding);
+    }
+  }
+  .alert {
+    color: var(--_tone);
+    background-color: color-mix(in oklab, var(--_tone) 5%, var(--card));
+    border-color: color-mix(in oklab, var(--_tone) 30%, transparent);
+  }
+  .badge:is(.text-bg-success, .text-bg-primary, .text-bg-danger, .bg-primary-lt) {
+    color: var(--_tone);
+    background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
+  }
+  .badge:is(.text-bg-primary, .bg-primary-lt) {
+    --_tone: var(--tblr-link-color);
+  }
+  .text-bg-success {
+    --_tone: var(--success);
+  }
+  .text-bg-danger {
+    --_tone: var(--destructive-text);
+  }
+
+  .breadcrumb-item > a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  /* ---- Tables ---- */
+  /* On a detail page the values are texts of any length. */
+  .table-bordered :is(th, td) {
+    white-space: normal;
+  }
+
+  /* ---- What opens above the page ---- */
+  :is(.select2-dropdown, .flatpickr-calendar, .popover) {
+    --tblr-bg-surface: var(--popover);
+    --tblr-border-radius: var(--popover-radius);
   }
 }
 
@@ -235,6 +360,59 @@
   }
   .card-title {
     font-size: 1rem;
+  }
+
+  /* ---- Where core's markup needs another look ---- */
+  .inline-formset {
+    border-width: 1px 0 0;
+    border-color: var(--border);
+    border-radius: 0;
+    box-shadow: none;
+
+    > .card-header {
+      color: inherit;
+      background: var(--muted);
+
+      .text-white {
+        color: inherit;
+      }
+    }
+  }
+  /* Core writes the number of an inline row and its delete button in two lines. */
+  .inline-row > .mb-2 + input + .text-end {
+    margin-block-start: -2.25rem;
+  }
+  /* The fields of a form: their column has a gap already. */
+  .flex-column.gap-3 > .mb-3,
+  .flex-column.gap-3 > .row .mb-3 {
+    margin-block-end: 0;
+  }
+  .flex-column.gap-3 > .row {
+    row-gap: 1rem;
+  }
+  /* Links in a table look like text until the pointer is on them. */
+  td a:not(.btn, .dropdown-item, .badge) {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  td > .d-flex > a[title] {
+    padding: 0.25rem;
+    color: var(--muted-foreground);
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+  @media (width < 48rem) {
+    .row-cards > .col {
+      min-inline-size: 10rem;
+    }
   }
 
   /* ---- Login ---- */

@@ -1,7 +1,8 @@
 """`BasecoatTheme`: the theme passed to `Admin(theme=...)`.
 
 It replaces the shell and the login page, and keeps every other core template. Those are written for Tabler, so
-Tabler's scripts stay. `css/styles/` has Basecoat's rules for the class names of these templates.
+Tabler's scripts stay. `css/styles/` has Basecoat's rules for the class names of these templates, and
+`css/tabler-compat.css` those that Basecoat has nothing for.
 """
 
 from __future__ import annotations
