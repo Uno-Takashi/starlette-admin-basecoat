@@ -58,7 +58,7 @@ def check_installation() -> None:
     assert "site-packages" in starlette_admin_basecoat.__file__, "Not the installed package"
     [theme] = entry_points(group="starlette_admin.themes", name="basecoat")
     assert theme.load() is starlette_admin_basecoat.BasecoatTheme
-    description = metadata(NAME).get_payload()
+    description = metadata(NAME)["Description"]
     assert "](https://" in description
     assert not re.search(r"\]\((?!http)", description), "The page on PyPI has a link into the repository"
 
