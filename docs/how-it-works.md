@@ -36,6 +36,7 @@ Basecoat cannot lose a rule without a sign. The other ways that were considered 
 | `styles/*.css` | The eight styles of Basecoat, built. A page loads one | `theme`, `base`, `basecoat` |
 | `tokens.css` | Colours that Basecoat does not have, and its tokens under the names of Tabler | none |
 | `tabler-compat.css` | The class names of Tabler and Bootstrap that Basecoat has nothing for | `compat`, `compat-utilities` |
+| `colors.css` | The names of colours and buttons that the documentation of starlette-admin offers for widgets and actions | `compat`, `compat-utilities` |
 | `theme.css` | The shell, the login page, and where Basecoat meets the markup of starlette-admin | `base`, `compat`, `basecoat`, `admin` |
 | `lucide.css` | The icons, built | `base` |
 | `widgets-compat.css` | Select2, flatpickr, the JSON viewer and editor, ApexCharts, TinyMCE | none |

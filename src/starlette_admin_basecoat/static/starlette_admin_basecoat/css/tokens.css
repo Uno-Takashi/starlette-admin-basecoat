@@ -47,6 +47,18 @@
   --tblr-warning: var(--warning);
   --tblr-danger: var(--destructive-text);
   --tblr-info: var(--info);
+  --tblr-blue: #1447e6;
+  --tblr-azure: #0069a8;
+  --tblr-indigo: #432dd7;
+  --tblr-purple: #8200db;
+  --tblr-pink: #c6005c;
+  --tblr-red: #c10007;
+  --tblr-orange: #ca3500;
+  --tblr-yellow: #a65f00;
+  --tblr-lime: #497d00;
+  --tblr-green: #008236;
+  --tblr-teal: #00786f;
+  --tblr-cyan: #007595;
 
   --tblr-font-weight-medium: 500;
   --tblr-font-weight-bold: 600;
@@ -60,4 +72,16 @@
   --tblr-bg-forms: color-mix(in oklab, var(--card), var(--foreground) 5%);
   /* An accent that carries white text is too dark for text on a dark card. */
   --tblr-link-color: color-mix(in oklab, var(--primary) 65%, white);
+  --tblr-blue: #51a2ff;
+  --tblr-azure: #00bcff;
+  --tblr-indigo: #7c86ff;
+  --tblr-purple: #c27aff;
+  --tblr-pink: #fb64b6;
+  --tblr-red: #ff6467;
+  --tblr-orange: #ff8904;
+  --tblr-yellow: #fdc700;
+  --tblr-lime: #9ae600;
+  --tblr-green: #05df72;
+  --tblr-teal: #00d5be;
+  --tblr-cyan: #00d3f2;
 }
