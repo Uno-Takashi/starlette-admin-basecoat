@@ -100,22 +100,34 @@
     line-height: 1;
     text-align: center;
   }
-  .btn-success {
+  .btn-success,
+  .btn-outline-success {
     --_tone: var(--success);
+  }
+  .btn-info,
+  .btn-outline-info {
+    --_tone: var(--info);
+  }
+  .btn-warning,
+  .btn-outline-warning {
+    --_tone: var(--warning);
   }
   .btn-danger,
   .btn-ghost-danger,
   .btn-outline-danger {
     --_tone: var(--destructive-text);
   }
-  .btn:is(.btn-success, .btn-danger, .btn-ghost-danger, .btn-outline-danger) {
+  .btn-outline-secondary {
+    --_tone: var(--muted-foreground);
+  }
+  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger) {
     color: var(--_tone);
   }
-  .btn.btn-success {
+  .btn:is(.btn-success, .btn-info, .btn-warning) {
     background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
     border-color: transparent;
   }
-  .btn:is(.btn-success, .btn-danger, .btn-ghost-danger, .btn-outline-danger):hover {
+  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger):hover {
     color: var(--_tone);
     background-color: color-mix(in oklab, var(--_tone) 20%, transparent);
   }
@@ -134,6 +146,9 @@
   }
   .form-control-color {
     inline-size: 3rem;
+  }
+  .input-icon > .form-control {
+    padding-inline-start: 2.25rem;
   }
   .form-select:is([multiple], [size]:not([size="1"])) {
     block-size: auto;
@@ -223,7 +238,7 @@
   .skip-link {
     position: fixed;
     inset: 0.5rem auto auto 0.5rem;
-    z-index: 50;
+    z-index: 1030;
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
     background-color: var(--background);
@@ -394,6 +409,11 @@
   /* Core writes the number of an inline row and its delete button in two lines. */
   .inline-row > .mb-2 + input + .text-end {
     margin-block-start: -2.25rem;
+  }
+  /* Words that a search has found */
+  mark {
+    color: inherit;
+    background-color: color-mix(in srgb, var(--warning) 30%, transparent);
   }
   /* The fields of a form: their column has a gap already. */
   .flex-column.gap-3 > .mb-3,
