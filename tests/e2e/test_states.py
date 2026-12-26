@@ -32,7 +32,6 @@ CALM = """async () => {
 
 
 def problems(page) -> list[tuple[str, str]]:
-    page.wait_for_load_state("load")
     page.evaluate(CALM)
     found = [
         (violation["id"], " ".join(map(str, node["target"])))
@@ -58,5 +57,7 @@ def test_state(request, watched, server, name, scheme, width):
         request.getfixturevalue("goto")(path)
     if act:
         act(watched)
+    # Before the stylesheets are there, the page is wider.
+    watched.wait_for_load_state("load")
     assert watched.evaluate("document.documentElement.scrollWidth") <= width
     assert problems(watched) == []
