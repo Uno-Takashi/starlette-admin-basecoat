@@ -1,13 +1,17 @@
 // The parts of the shell that Tabler's script does not know: sidebar, colour scheme, password field.
 (() => {
   const root = document.documentElement;
-  const sidebar = document.getElementById('sidebar');
-  const toggle = document.querySelector('[data-sidebar-toggle]');
-  const narrow = matchMedia('(width < 768px)');
 
   // Basecoat's script opens and closes the sidebar. It reads the first state from the attribute.
-  if (sidebar && toggle) {
-    if (root.dataset.sidebar === 'closed') sidebar.dataset.initialOpen = 'false';
+  const setUpSidebar = (toggle, sidebar) => {
+    const narrow = matchMedia('(width < 768px)');
+    const reset = () => (!narrow.matches && root.dataset.sidebar !== 'closed' ? sidebar.open() : sidebar.close());
+
+    sidebar.dataset.initialOpen = root.dataset.sidebar !== 'closed';
+    addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
+    narrow.addEventListener('change', reset);
+    // Back to a page that the browser has kept
+    addEventListener('pageshow', (event) => event.persisted && reset());
     toggle.addEventListener('click', () => {
       sidebar.toggle();
       if (narrow.matches) return;
@@ -18,31 +22,38 @@
         // Then the state lasts until the next page.
       }
     });
-  }
-  addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
+  };
 
-  const choices = document.querySelectorAll('[data-theme-choice]');
-  const mark = () => {
+  const setUpColourScheme = (choices) => {
+    const mark = () => {
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      }
+    };
+
+    mark();
+    new MutationObserver(mark).observe(root, { attributeFilter: ['data-theme'] });
     for (const choice of choices) {
-      choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      choice.addEventListener('click', () => {
+        dispatchEvent(new CustomEvent('starlette-admin-basecoat:theme', { detail: choice.dataset.themeChoice }));
+      });
     }
   };
-  for (const choice of choices) {
-    choice.addEventListener('click', () => {
-      dispatchEvent(new CustomEvent('starlette-admin-basecoat:theme', { detail: choice.dataset.themeChoice }));
-      mark();
-    });
-  }
-  mark();
 
-  for (const button of document.querySelectorAll('[data-password-toggle]')) {
+  const setUpPassword = (button) => {
     button.addEventListener('click', () => {
       const input = document.getElementById(button.getAttribute('aria-controls'));
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
       button.setAttribute('aria-pressed', show);
     });
-  }
+  };
+
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  const sidebar = document.getElementById('sidebar');
+  if (toggle && sidebar) setUpSidebar(toggle, sidebar);
+  setUpColourScheme(document.querySelectorAll('[data-theme-choice]'));
+  document.querySelectorAll('[data-password-toggle]').forEach(setUpPassword);
 })();
 
 // The text in TinyMCE is a page of its own, out of reach of the stylesheets: it gets the colours of its frame.
