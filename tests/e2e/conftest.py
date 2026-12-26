@@ -66,7 +66,11 @@ def watched(browser: Browser):
     page.on("console", lambda message: is_problem(message) and problems.append(message.text))
     page.on("response", lambda answer: is_missing(answer) and problems.append(f"{answer.status} {answer.url}"))
     page.set_default_timeout(PATIENCE)
+    # The first page of a fresh Firefox takes much longer than the others.
+    page.set_default_navigation_timeout(3 * PATIENCE)
     yield page
+    # Closing a page that still loads leaves its scripts without the files they need.
+    page.wait_for_load_state()
     context.close()
     assert problems == []
 

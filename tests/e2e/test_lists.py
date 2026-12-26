@@ -46,6 +46,7 @@ def test_a_relation_is_chosen(goto):
     page.locator(".select2-dropdown .select2-search__field").fill("octavia")
     page.locator(".select2-results__option", has_text="Octavia E. Butler").click()
     page.get_by_role("button", name="Save", exact=True).click()
+    page.wait_for_url("**/book/list*")
     page.goto(page.url.partition("/admin/")[0] + "/admin/book/detail?pk=1")
     expect(page.get_by_role("link", name="Octavia E. Butler")).to_be_visible()
 
