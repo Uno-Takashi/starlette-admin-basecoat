@@ -83,10 +83,17 @@ def test_the_current_page_is_marked(client):
 
 
 def test_options(sign_in):
-    html = sign_in(BasecoatTheme(style="nova")).get("/admin/").text
+    html = sign_in(BasecoatTheme(style="nova", accent="teal", radius="0.5rem")).get("/admin/").text
+    [style] = re.findall(r"<style>(:root.*?)</style>", html, re.S)
+    assert "--primary:" in style
+    assert "--radius:0.5rem" in style
     assert "data-theme-choice" in html
     assert "css/styles/nova.css" in html
     assert "css/styles/vega.css" not in html
+
+
+def test_without_options_nothing_is_written_into_the_page(client):
+    assert "<style>:root" not in client.get("/admin/").text
 
 
 def test_a_fixed_colour_scheme(sign_in):
@@ -98,8 +105,10 @@ def test_a_fixed_colour_scheme(sign_in):
 @pytest.mark.parametrize(
     "options",
     [
+        {"tokens": {"light": {"primary": "</style><script>"}}},
         {"style": "zega"},
         {"color_scheme": "night"},
+        {"accent": "bleu"},
     ],
 )
 def test_mistakes_are_reported_when_the_application_starts(options):

@@ -13,6 +13,7 @@
           href="{{ static_url(request, 'css/tabler-compat.css', v=theme_config.version) }}">
     <link rel="stylesheet"
           href="{{ static_url(request, 'css/theme.css', v=theme_config.version) }}">
+    {% if theme_config.css %}<style>{{ theme_config.css }}</style>{% endif %}
 {% endblock %}
 {# Nothing is loaded from another server: Geist if the computer has it, otherwise the font of the system. #}
 {% block fonts %}{% endblock %}
