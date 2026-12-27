@@ -385,13 +385,14 @@
     :is(.nav-tabs .nav-link.active, .page-item.active > .page-link) {
       color: HighlightText;
       background-color: Highlight;
+      outline-color: Highlight;
       forced-color-adjust: none;
     }
     #sidebar summary::after {
       background-color: CanvasText;
       forced-color-adjust: none;
     }
-    :is(.brand, .form-check-input, .breadcrumb a, [role="tab"]):focus-visible {
+    :is(.brand, .form-control, .form-select, .form-check-input, .breadcrumb a, [role="tab"]):focus-visible {
       outline: 2px solid;
     }
     /* Basecoat draws the line of the focus round every entry of a menu. */
