@@ -49,18 +49,23 @@ The names are those of Tailwind CSS: `red`, `orange`, `amber`, `yellow`, `lime`,
 `neutral`, `stone`, `mauve`, `olive`, `mist` and `taupe`.
 
 An accent uses step 600 of its scale in light mode and step 500 in dark mode. The text on it becomes light or dark,
-whichever has a contrast of at least 4.5:1.
+whichever has a contrast of at least 4.5:1. Links, and buttons under the pointer, take another step where the accent alone
+cannot be read well enough.
+
+With a colour as the base, texts and links can be read as well. The red of an error or the green of a success may not
+stand out enough there, so a grey is the better choice.
 
 ## Tokens
 
 The tokens are the CSS variables of [Basecoat](https://basecoatui.com/customization/), without the two dashes:
 `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`,
-`secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`,
-`input`, `ring`, `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`, `sidebar-accent`,
-`sidebar-accent-foreground`, `sidebar-border` and `sidebar-ring`. The theme adds `destructive-text`, `success`, `warning`
-and `info`.
+`secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`,
+`border`, `input`, `ring`, `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`,
+`sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border` and `sidebar-ring`. The theme adds `destructive-text`,
+`success`, `warning`, `info`, `link` and `primary-hover`, the colour of a filled button under the pointer.
 
-A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on.
+A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on. The theme does not
+check whether text can be read on a colour that is set this way, and a name that is not in this list raises no error.
 
 ## Icons
 

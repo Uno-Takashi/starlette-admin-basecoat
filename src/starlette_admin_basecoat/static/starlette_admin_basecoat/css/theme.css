@@ -100,6 +100,13 @@
     line-height: 1;
     text-align: center;
   }
+  .btn.btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+  .btn.btn-link:is(*, :hover) {
+    color: var(--tblr-link-color);
+    background-color: transparent;
+  }
   .btn-success,
   .btn-outline-success {
     --_tone: var(--success);
@@ -129,6 +136,9 @@
   }
   .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger):hover {
     color: var(--_tone);
+    background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
+  }
+  .btn:is(.btn-success, .btn-info, .btn-warning, .btn-danger):hover {
     background-color: color-mix(in oklab, var(--_tone) 20%, transparent);
   }
   .page-link {
@@ -187,7 +197,7 @@
   }
   .badge:is(.text-bg-success, .text-bg-primary, .text-bg-danger, .bg-primary-lt) {
     color: var(--_tone);
-    background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
+    background-color: color-mix(in oklab, var(--_tone) 8%, transparent);
   }
   .badge:is(.text-bg-primary, .bg-primary-lt) {
     --_tone: var(--tblr-link-color);
