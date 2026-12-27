@@ -6,6 +6,7 @@ from states import STATES
 
 from starlette_admin_basecoat import BasecoatTheme
 
+STYLES = ["vega", "sera", "luma"]
 WIDTHS = [320, 390, 768, 800, 1024]
 # A box with a scroll bar may hold something wider, and what is cut off is cut off on purpose.
 MISPLACED = """() => {
@@ -58,6 +59,30 @@ def test_everything_has_its_place(goto, server, state, language):
         page.wait_for_timeout(500 if state == "home" else 50)
         misplaced[width] = page.evaluate(MISPLACED)
     assert misplaced == {width: [] for width in WIDTHS}
+
+
+# What is under the tabs, except the card that they are in
+COVERED = """(names) => {
+    const tabs = [...document.querySelectorAll('.nav-tabs .nav-link')];
+    tabs.forEach((tab, index) => { tab.textContent = names[index % names.length]; });
+    const others = [...document.querySelectorAll('main :is(label, input, select, textarea, .tab-pane, .card)')];
+    return others.filter((other) => {
+        if (!other.checkVisibility() || other.querySelector('.nav-tabs')) return false;
+        const under = other.getBoundingClientRect();
+        return tabs.some((tab) => {
+            const { left, right, top, bottom } = tab.getBoundingClientRect();
+            return left < under.right && right > under.left && top < under.bottom - 1 && bottom > under.top + 1;
+        });
+    }).map((other) => `${other.localName}.${other.className} ${other.textContent.trim().slice(0, 30)}`);
+}"""
+
+
+@pytest.mark.parametrize("theme", [BasecoatTheme(style=style) for style in STYLES], ids=STYLES)
+@pytest.mark.parametrize("path", ["sample/edit?pk=1", "widgets"])
+def test_tabs_with_long_names_cover_nothing(goto, path):
+    page = goto(path)
+    page.set_viewport_size({"width": 390, "height": 800})
+    assert page.evaluate(COVERED, ["General information", "Description and data", "Prices and stock"]) == []
 
 
 def test_a_table_is_as_narrow_as_its_card(goto):

@@ -1143,7 +1143,6 @@
     color: var(--color-muted-foreground);
   }
   .nav-tabs[aria-orientation='vertical'] {
-    height: fit-content;
     flex-direction: column;
   }
   .nav-tabs .nav-link {
@@ -1453,12 +1452,9 @@
     border-color: var(--color-ring);
   }
   .nav-tabs {
-    height: calc(var(--spacing) * 10);
     padding: var(--spacing);
+    min-height: calc(var(--spacing) * 10);
     background-color: var(--color-muted);
-  }
-  .nav-tabs[aria-orientation='vertical'] {
-    height: fit-content;
   }
   .nav-tabs .nav-link {
     gap: calc(var(--spacing) * 2);
