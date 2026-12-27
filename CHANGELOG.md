@@ -11,6 +11,7 @@ promises.
 
 - The files of the theme are in a folder of their own, `static/starlette_admin_basecoat/`. A `css/theme.css` in the
   `static_dir` of an application does not replace the theme's any more
+- Every version of starlette-admin 1 from 1.0.5 is accepted, not only 1.0
 - An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 
 ### Removed

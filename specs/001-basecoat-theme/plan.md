@@ -10,7 +10,7 @@ to core's class names; two files that are shared with the sister themes supply t
 ## Technical Context
 
 - **Language**: Python 3.11 to 3.15; plain JavaScript for the shell; Node.js only for the build
-- **Dependency**: starlette-admin 1.0.5 or later, below 1.1
+- **Dependency**: starlette-admin 1.0.5 or later, below 2
 - **Vendored**: basecoat-css 1.5.2, Lucide 1.96, colour scales of Tailwind CSS 4.3
 - **Tests**: pytest with pytest-xdist, Playwright and axe for the browsers, nox for the versions of Python
 

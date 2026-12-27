@@ -994,7 +994,7 @@ test = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "starlette-admin", specifier = ">=1.0.5,<1.1" }]
+requires-dist = [{ name = "starlette-admin", specifier = ">=1.0.5,<2" }]
 
 [package.metadata.requires-dev]
 dev = [

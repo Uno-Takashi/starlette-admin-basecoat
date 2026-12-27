@@ -32,7 +32,7 @@ uv run python scripts/build_preview.py build/preview
 
 Open `build/preview/index.html` in a browser. It has the lists, forms and dashboards of the example as static pages, in
 eight languages. The first three objects of each list have pages (`--objects`). Saving, running actions, filters and
-searching in a list need a server. CI publishes the same folder to
+searching in a list need a server. CI publishes the same folder on
 <https://uno-takashi.github.io/starlette-admin-basecoat/> once all tests on `main` have passed.
 
 ## Tests
@@ -46,10 +46,15 @@ searching in a list need a server. CI publishes the same folder to
 | `uv run nox` | Every supported Python, the lowest versions, the wheel and the source archive |
 | `uv run nox -s tests-3.14` | One Python |
 | `uv run nox -s lowest` | The lowest versions that `pyproject.toml` allows |
+| `uv run nox -s coverage` | One coverage report from all versions that `nox` has run, in `build/coverage` |
 | `uv run nox -s e2e` | The browser tests in Chromium, Firefox and WebKit |
+| `uv run nox -s options` | Every state of the pages with other colours than the default ones |
 | `uv run nox -s package` | The wheel with nothing but starlette-admin |
 | `uv run nox -s sdist` | The tests in the unpacked source archive |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
+
+CI runs all of them. It fails when the tests without a browser reach less than 95 % of the lines and branches. The
+[report of `main`](https://uno-takashi.github.io/starlette-admin-basecoat/coverage/) is published with the preview.
 
 The browser tests go through about 40 states of the pages, named in `scripts/states.py`, light and dark, and the important
 ones also on a phone. Each fails when a script reports an error, when the page is wider than its window, when something
@@ -59,15 +64,23 @@ a fault that starlette-admin's own theme does not have.
 TinyMCE comes from cdn.jsdelivr.net. Only the tests of the editor load it, and they are skipped when that server does not
 answer.
 
-More than four Firefoxes at once time out.
-
-CI runs on one Python and in all three browsers. Run nox before a release and after a change of the dependencies. CI also
-looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check before a
-push, run it outside the container:
+CI also looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check
+before a push, run it outside the container:
 
 ```bash
-docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --redact
 ```
+
+## Pictures
+
+```bash
+uv run python scripts/screenshot.py artifacts/after --only list,edit
+STYLE=nova ACCENT=rose uv run python scripts/screenshot.py artifacts/rose
+uv run python scripts/screenshot.py artifacts/core --theme core    # Tabler, to compare
+```
+
+The script takes the states of the browser tests, and fails when a page has a problem. If a change alters the look, look
+at the pictures, and add them to the pull request as an artifact.
 
 ## Assets
 
@@ -114,32 +127,30 @@ stylesheets and their order.
 
 ## Changes
 
-Specifications are kept in `specs/`. Every change is a small pull request with an entry under `## Unreleased` in
-`CHANGELOG.md`. A new option needs a test and a line in these documents.
+Specifications are kept in `specs/` ([Spec Kit](https://github.com/github/spec-kit)), and the principles in the
+[constitution](../.specify/memory/constitution.md). Every change is a small pull request with an entry under
+`## Unreleased` in `CHANGELOG.md` if users notice it. A new option needs a test and a line in these documents.
 
-If a change alters the look, screenshots belong to it as an artifact. The script takes the states of the browser tests, and
-fails when a page has a problem:
+A change of `tabler-compat.css` or `widgets-compat.css` belongs into the sister themes too, see
+[Shared files](shared-files.md).
 
-```bash
-uv run python scripts/screenshot.py artifacts/after --only list,edit
-uv run python scripts/screenshot.py artifacts/core --theme core    # Tabler, to compare
-```
+Two skills for Claude Code hold the steps of regular work: `/maintenance` updates the dependencies, the actions and the
+assets, and `/release` publishes a version. Both ask before anything is published.
 
 ## A new version of starlette-admin
 
-1. Allow it in `pyproject.toml`, `uv lock --upgrade-package starlette-admin && uv sync`, then run all tests. They fail
-   when a template has a new block, when the icons or roles have new names, and when the markup has a class name without a
-   style.
+1. `uv lock --upgrade-package starlette-admin && uv sync`, then run all tests. They fail when a template has a new block,
+   when the icons or roles have new names, and when the markup has a class name without a style.
 2. `uv run python scripts/class_coverage.py` lists those class names. Give them Basecoat's rules in `class-map.mjs` or a
    style in `tabler-compat.css`, or add them to `KNOWN` in the script when there is nothing to do.
-3. Take screenshots before and after, in light and dark, and look at them.
+3. Take pictures before and after, in light and dark, and look at them.
 4. Change the version in `README.md` and `docs/`.
 
 ## A new version of Basecoat
 
 1. Change the version in `frontend/package.json`, `npm --prefix frontend install`, and build. The build stops at an entry
    of the class map that matches nothing any more.
-2. Take screenshots of every style (`STYLE=nova ...`) before and after, and look at them.
+2. Take pictures of every style (`STYLE=nova ...`) before and after, and look at them.
 
 ## A release
 
