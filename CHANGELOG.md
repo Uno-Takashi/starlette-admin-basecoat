@@ -52,6 +52,12 @@ promises.
   top bar no longer run out of the card or the page. The names are hidden below 1024 px, and a title that is too long
   ends with "…"
 - The links "First" and "Last" below a list are as wide as their words in every language
+- A `badge` of an own page has a colour with `bg-success`, `bg-info`, `bg-warning`, `bg-danger`, `text-bg-info` and
+  `text-bg-warning` too
+- `btn-info` and `btn-warning` have the pale background of `btn-success`, and the three change under the pointer
+- In the style `sera`, the number of filters, the numbers of a sorting and the mark of a `ColorField` can be seen
+- Undo and Redo of TinyMCE are pale while there is nothing to undo
+- The text in the search field of a list looks like that of the other fields, also in the style `sera`
 
 ## 0.1.0 (2026-12-26)
 

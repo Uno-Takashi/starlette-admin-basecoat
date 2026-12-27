@@ -32,7 +32,7 @@ const SURFACE = [
   'border-style', 'border-width', 'border-color', 'backdrop-filter', '-webkit-backdrop-filter',
 ]; // prettier-ignore
 
-const COLOURED = ['primary', 'secondary', 'light', 'success', 'danger', 'link', 'ghost', 'ghost-primary', 'ghost-danger', 'action'];
+const COLOURED = ['primary', 'secondary', 'light', 'success', 'info', 'warning', 'danger', 'link', 'ghost', 'ghost-primary', 'ghost-danger', 'action'];
 const PLAIN_BUTTON = `.btn:not(${COLOURED.map((name) => `.btn-${name}`).join(', ')})`;
 const ICON_BUTTON = ':is(.btn-icon, .btn-action)';
 
@@ -72,6 +72,7 @@ export const CLASS_MAP = [
   { from: ".alert[data-variant='destructive']", to: '.alert-danger' },
   { from: '.badge', to: '.badge' },
   { from: ".badge[data-variant='primary']", to: '.badge:is(.bg-primary, .text-bg-primary)' },
+  { from: ".badge[data-variant='primary']", to: ':root', only: ['color'], as: { color: '--badge-primary' } },
   { from: ".badge[data-variant='secondary']", to: '.badge:not(.bg-primary, [class*="text-bg-"])' },
   { from: ".badge[data-variant='destructive']", to: '.badge.text-bg-danger' },
   { from: '.empty', to: '.empty' },

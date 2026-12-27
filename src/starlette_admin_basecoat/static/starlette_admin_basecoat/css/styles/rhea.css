@@ -1299,29 +1299,29 @@
     background-color: var(--color-secondary);
     color: var(--color-secondary-foreground);
   }
-  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link) {
+  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link) {
     border-color: var(--color-border);
     background-color: var(--color-background);
   }
   @media (hover: hover) {
-    :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):hover {
+    :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):hover {
       background-color: var(--color-muted);
       color: var(--color-foreground);
     }
   }
-  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link)[aria-expanded='true'] {
+  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link)[aria-expanded='true'] {
     background-color: var(--color-muted);
     color: var(--color-foreground);
   }
-  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *) {
+  :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *) {
     background-color: transparent;
   }
   @media (hover: hover) {
-    :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *):hover {
+    :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *):hover {
       background-color: var(--color-input);
     }
     @supports (color: color-mix(in lab, red, red)) {
-      :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *):hover {
+      :is(.btn:not(.btn-primary, .btn-secondary, .btn-light, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-link, .btn-ghost, .btn-ghost-primary, .btn-ghost-danger, .btn-action), .page-item.active > .page-link):is(html.dark *):hover {
         background-color: color-mix(in oklab, var(--color-input) 30%, transparent);
       }
     }
@@ -1853,6 +1853,9 @@
   .badge:is(.bg-primary, .text-bg-primary) {
     background-color: var(--color-primary);
     color: var(--color-primary-foreground);
+  }
+  :root {
+    --badge-primary: var(--color-primary-foreground);
   }
   @media (hover: hover) {
     .badge:is(.bg-primary, .text-bg-primary):is(a):hover {
