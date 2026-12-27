@@ -39,9 +39,6 @@ classifiers = [
     "Typing :: Typed",
 ]
 
-[project.entry-points."starlette_admin.themes"]
-basecoat = "starlette_admin_basecoat:BasecoatTheme"
-
 [project.urls]
 Preview = "https://uno-takashi.github.io/starlette-admin-basecoat/"
 Documentation = "https://github.com/Uno-Takashi/starlette-admin-basecoat/tree/main/docs"
@@ -96,6 +93,7 @@ include = [
     "/example",
     "/frontend/*.mjs",
     "/frontend/package*.json",
+    "/frontend/icons.txt",
     "/docs",
     "/specs",
     "/.specify/memory/constitution.md",
