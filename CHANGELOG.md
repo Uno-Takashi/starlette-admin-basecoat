@@ -20,7 +20,8 @@ promises.
   page
 - The menu shows the colour scheme that was chosen in another window, and a page that the browser kept ("Back") is up
   to date again
-- On a phone the menu stays closed when the window was wider in between
+- On a phone the menu stays closed when the window was wider in between, and the Tab key no longer stops at a closed
+  group
 - A page on paper has no empty column for the menu, and a page with the dark scheme prints dark text on white
 - Icons, switches, badges and filled buttons are printed, and icons, checkboxes and switches can be seen in the
   contrast themes of a system ("forced colours")
@@ -42,7 +43,11 @@ promises.
 - The button that closes a dialog or a message shows the keyboard focus
 - A page no longer glides to a link on it when the system asks for less motion
 - With a colour as the base, the names of the tabs that are not open can be read in the light scheme
-- The current entry of the menu can be told in the contrast themes of a system
+- In the contrast themes of a system, the current entry of the menu, the current page and tab, the marked entry of a
+  list and the chosen day of a calendar can be told, and the icons of the JSON editor and the arrow of a group in the
+  menu can be seen. Cards, open menus and dialogs have an edge. Every control shows the keyboard focus, and the entries
+  of a menu no longer look as if each one had it
+- The search field of the JSON editor shows the keyboard focus
 
 ## 0.1.0 (2026-12-26)
 

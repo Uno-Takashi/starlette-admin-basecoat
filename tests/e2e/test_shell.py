@@ -252,6 +252,23 @@ def test_the_drawer_takes_the_focus(goto):
     expect(page.locator("#sidebar :focus")).to_be_in_viewport()
 
 
+def test_the_tab_key_reaches_every_entry_of_the_drawer(goto):
+    page = goto()
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.reload()
+    page.get_by_role("button", name="Toggle navigation").click()
+    group = page.locator("#sidebar details[open]")
+    group.locator("summary").click()
+    expect(group).to_have_count(0)
+    page.wait_for_timeout(300)
+    names = [name.strip() for name in page.locator("#sidebar :is(a, summary):visible").all_text_contents()]
+    reached = []
+    for _ in names:
+        page.keyboard.press("Tab")
+        reached.append(page.evaluate("document.activeElement.textContent.trim()"))
+    assert sorted(reached) == sorted(names)
+
+
 @pytest.mark.parametrize("way", ["a click on a link", "a wider window", "a page from the history"])
 def test_the_drawer_does_not_stay_open(goto, way):
     page = goto()
