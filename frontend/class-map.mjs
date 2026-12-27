@@ -96,7 +96,9 @@ export const CLASS_MAP = [
   { from: '.breadcrumb li', to: '.breadcrumb-item' },
   { from: '.breadcrumb a', to: '.breadcrumb-item > a' },
   { from: ".breadcrumb [aria-current='page']", to: '.breadcrumb-item.active' },
-  { from: TAB_LIST, to: '.nav-tabs' },
+  // Tabs without room wrap.
+  { from: TAB_LIST, to: '.nav-tabs', drop: ['height'] },
+  { from: TAB_LIST, to: '.nav-tabs', only: ['height'], as: { height: 'min-height' } },
   { from: `${TAB_LIST}:not([data-variant='line'])`, to: '.nav-tabs' },
   { from: `${TAB_LIST} > [role='tab']`, to: '.nav-tabs .nav-link' },
   { from: `${TAB_LIST}:not([data-variant='line']) > [role='tab'][aria-selected='true']`, to: '.nav-tabs .nav-link.active' },
