@@ -31,7 +31,7 @@ corners, shadows and focus rings are then those of Basecoat, and not a copy that
   height of a badge, and a different set for each style.
 - *Scoping* Basecoat to the shell and the login page. Core's pages would then have the colours of Basecoat, but not its
   sizes, and the eight styles would look the same there.
-- *A copy of core's templates* with Basecoat's markup. About 70 templates would have to follow every release of core, and
+- *A copy of core's templates* with Basecoat's markup. All of them would have to follow every release of core, and
   plugins that use Tabler's class names would stay without a style.
 
 ## R2. Layers

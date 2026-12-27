@@ -60,7 +60,7 @@ def test_class_names_without_a_style():
 
 @pytest.mark.parametrize("style", get_args(Style))
 def test_no_class_name_of_basecoat_reaches_the_page(style):
-    """frontend/class-map.mjs moves the rules. Thirteen names mean something else in core."""
+    """Some of them mean something else in core, so frontend/class-map.mjs moves the rules."""
     of_basecoat = class_names(f"styles/{style}.css") - {"dark", "sidebar"}
     assert of_basecoat - class_names("tabler-compat.css") - literal_classes() == set()
 
