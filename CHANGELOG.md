@@ -61,6 +61,9 @@ promises.
 - The text in the search field of a list looks like that of the other fields, also in the style `sera`
 - A text in the block `sidebar_footer` has the size and the edge of the menu
 - On a phone a screen reader no longer goes on into the page behind the open menu
+- A `badge` with a name of Tabler that has no colour here, such as `bg-secondary` or `bg-green`, can also be read with
+  `text-white`, and `text-white` on a background of your own is white in the dark scheme too
+- Tabs that go on in a second line in a narrow window no longer lie on the fields or the card below them
 
 ## 0.1.0 (2026-12-26)
 
