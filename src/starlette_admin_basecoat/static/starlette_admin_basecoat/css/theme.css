@@ -372,10 +372,34 @@
       font-size: 0.8125rem;
     }
   }
-  /* Forced colours leave out the background of the current entry. */
+  /* Basecoat's script takes the entries of a closed group for visible ones, and Tab would stop there. */
+  #sidebar details:not([open]) > ul {
+    visibility: hidden;
+    transition: visibility 150ms;
+  }
+  /* Forced colours leave out shadows and backgrounds: what is current, the arrow of a group, the focus and the edges. */
   @media (forced-colors: active) {
     #sidebar a[aria-current="page"] {
       border-inline-start: 0.25rem solid Highlight;
+    }
+    :is(.nav-tabs .nav-link.active, .page-item.active > .page-link) {
+      color: HighlightText;
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+    #sidebar summary::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+    :is(.brand, .form-check-input, .breadcrumb a, [role="tab"]):focus-visible {
+      outline: 2px solid;
+    }
+    /* Basecoat draws the line of the focus round every entry of a menu. */
+    :is(#sidebar li :is(a, summary), .dropdown-item):not(:focus-visible) {
+      outline: none;
+    }
+    :is(.card, .dropdown-menu, .modal-content, .popover, .inline-edit-popover) {
+      outline: 1px solid;
     }
   }
 
