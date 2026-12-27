@@ -363,6 +363,13 @@
     max-block-size: 2rem;
     vertical-align: middle;
   }
+  .sidebar > nav > footer {
+    font-size: 0.875rem;
+
+    &:empty {
+      display: none;
+    }
+  }
   /* It is always "expanded" on a wide window, which is not worth a mark. */
   [data-sidebar-toggle][aria-expanded="true"]:not(:hover) {
     background-color: transparent;
