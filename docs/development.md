@@ -51,8 +51,15 @@ searching in a list need a server. CI publishes the same folder to
 | `uv run nox -s sdist` | The tests in the unpacked source archive |
 | `uv run ruff check . && uv run ruff format --check .` | Style |
 
-The browser tests go through 32 states of the pages, light and dark, on a wide window and on a phone, and check each
-with axe. Every test fails when a page reports an error in the console. More than four Firefoxes at once time out.
+The browser tests go through about 40 states of the pages, named in `scripts/states.py`, light and dark, and the important
+ones also on a phone. Each fails when a script reports an error, when the page is wider than its window, when something
+covers a control, when a surface has the other colour scheme, and when [axe](https://github.com/dequelabs/axe-core) finds
+a fault that starlette-admin's own theme does not have.
+
+TinyMCE comes from cdn.jsdelivr.net. Only the tests of the editor load it, and they are skipped when that server does not
+answer.
+
+More than four Firefoxes at once time out.
 
 CI runs on one Python and in all three browsers. Run nox before a release and after a change of the dependencies. CI also
 looks for keys and tokens in the whole history with [gitleaks](https://github.com/gitleaks/gitleaks). To check before a
@@ -110,11 +117,12 @@ stylesheets and their order.
 Specifications are kept in `specs/`. Every change is a small pull request with an entry under `## Unreleased` in
 `CHANGELOG.md`. A new option needs a test and a line in these documents.
 
-If a change alters the look, screenshots belong to it as an artifact. The script takes the states of the browser tests:
+If a change alters the look, screenshots belong to it as an artifact. The script takes the states of the browser tests, and
+fails when a page has a problem:
 
 ```bash
 uv run python scripts/screenshot.py artifacts/after --only list,edit
-uv run python scripts/screenshot.py artifacts/core --theme core --axe    # Tabler, to compare
+uv run python scripts/screenshot.py artifacts/core --theme core    # Tabler, to compare
 ```
 
 ## A new version of starlette-admin
