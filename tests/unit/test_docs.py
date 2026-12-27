@@ -13,8 +13,9 @@ from typing import get_args
 import pytest
 
 import starlette_admin_basecoat
-from starlette_admin_basecoat import BasecoatTheme
+from starlette_admin_basecoat import BasecoatTheme, ThemeError
 from starlette_admin_basecoat.domain._palettes import PALETTES
+from starlette_admin_basecoat.domain.colors import css_color
 from starlette_admin_basecoat.theme import Style
 
 ROOT = Path(__file__).parents[2]
@@ -116,3 +117,17 @@ def test_the_versions_are_the_same_everywhere():
     # The source archive has no workflows.
     if (workflow := ROOT / ".github/workflows/ci.yml").exists():
         assert f"python: {json.dumps(versions)}" in workflow.read_text(encoding="utf-8")
+
+
+def test_the_notations_of_a_colour():
+    pattern = r"^A value is (.*?)\. Anything else, (.*?), raises"
+    [(accepted, refused)] = re.findall(pattern, text("options.md"), re.MULTILINE | re.DOTALL)
+    examples = {"var": "--primary", "color": "srgb 1 0 0"}
+    accepted, refused = (re.findall(r"`([\w-]+)\(\)`", names) for names in (accepted, refused))
+    assert accepted
+    assert refused
+    for name in accepted:
+        assert css_color(f"{name}({examples.get(name, '10 20 30')})")
+    for name in refused:
+        with pytest.raises(ThemeError):
+            css_color(f"{name}(red, blue)")

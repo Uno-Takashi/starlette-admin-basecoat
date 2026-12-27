@@ -404,3 +404,7 @@ def test_the_footer_of_a_page_is_below_the_content(goto):
     footer, content = page.locator("footer").last.bounding_box(), page.locator("main").bounding_box()
     assert footer["x"] == content["x"]
     assert footer["y"] >= content["y"] + content["height"]
+
+
+def test_a_menu_without_a_text_below_it_has_no_empty_space(goto):
+    expect(goto().locator("#sidebar footer")).to_be_hidden()
