@@ -3,6 +3,8 @@
 import pytest
 from playwright.sync_api import expect
 
+from starlette_admin_basecoat import BasecoatTheme
+
 
 def test_row_action_with_a_dialog(goto):
     page = goto("book/list")
@@ -68,6 +70,13 @@ def test_found_words_can_be_read(goto, contrast, scheme):
     words = page.locator("tbody mark")
     expect(words.first).to_be_visible()
     assert min(contrast(word) for word in words.all()) >= 4.5
+
+
+@pytest.mark.parametrize("theme", [None, BasecoatTheme(style="sera")], ids=["vega", "sera"])
+def test_the_search_looks_like_a_field(goto):
+    look = "(field) => { const { font, letterSpacing } = getComputedStyle(field); return [font, letterSpacing]; }"
+    search = goto("book/list").locator("[name=q]").evaluate(look)
+    assert search == goto("book/edit?pk=1").locator("#title").evaluate(look)
 
 
 def test_a_page_that_does_not_exist_looks_like_that(goto):

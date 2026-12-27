@@ -5,6 +5,8 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+from starlette_admin_basecoat import BasecoatTheme
+
 TEXTS = "primary secondary success info warning danger"
 TEXTS += " blue azure indigo purple pink red orange yellow lime green teal cyan"
 BUTTONS = "primary secondary success info warning danger"
@@ -105,3 +107,11 @@ def test_nothing_lies_over_the_top_bar(goto):
         const { right, y } = tool.getBoundingClientRect();
         return y > 0 && y < 40 && !document.elementFromPoint(right - 5, y + 5).closest('.apexcharts-canvas');
     }""")
+
+
+@pytest.mark.parametrize("theme", [None, BasecoatTheme(style="sera")], ids=["vega", "sera"])
+@pytest.mark.parametrize("path", ["sample/list", "sample/detail?pk=1"])
+def test_the_mark_of_a_colour_can_be_seen(goto, path):
+    box = goto(path).locator('main .badge[style*="background-color"]').first.bounding_box()
+    assert box["width"] >= 16
+    assert box["height"] >= 16

@@ -127,15 +127,14 @@
   .btn-outline-secondary {
     --_tone: var(--muted-foreground);
   }
-  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger) {
+  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger):is(*, :hover) {
     color: var(--_tone);
   }
   .btn:is(.btn-success, .btn-info, .btn-warning) {
     background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
     border-color: transparent;
   }
-  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-ghost-danger):hover {
-    color: var(--_tone);
+  .btn:is([class*="btn-outline-"]:not(.btn-outline-primary), .btn-ghost-danger):hover {
     background-color: color-mix(in oklab, var(--_tone) 10%, transparent);
   }
   .btn:is(.btn-success, .btn-info, .btn-warning, .btn-danger):hover {
@@ -195,18 +194,27 @@
     background-color: color-mix(in oklab, var(--_tone) 5%, var(--card));
     border-color: color-mix(in oklab, var(--_tone) 30%, transparent);
   }
-  .badge:is(.text-bg-success, .text-bg-primary, .text-bg-danger, .bg-primary-lt) {
-    color: var(--_tone);
+  .badge:is([class*="text-bg-"], .bg-primary-lt, .bg-success, .bg-info, .bg-warning, .bg-danger) {
+    --_tone: var(--tblr-link-color);
+
+    padding-inline: 0.5rem;
     background-color: color-mix(in oklab, var(--_tone) 8%, transparent);
   }
-  .badge:is(.text-bg-primary, .bg-primary-lt) {
-    --_tone: var(--tblr-link-color);
-  }
-  .text-bg-success {
+  .badge:is(.bg-success, .text-bg-success) {
     --_tone: var(--success);
   }
-  .text-bg-danger {
+  .badge:is(.bg-info, .text-bg-info) {
+    --_tone: var(--info);
+  }
+  .badge:is(.bg-warning, .text-bg-warning) {
+    --_tone: var(--warning);
+  }
+  .badge:is(.bg-danger, .text-bg-danger) {
     --_tone: var(--destructive-text);
+  }
+  /* The mark of a `ColorField` */
+  .badge[style*="background-color"] {
+    padding-inline: 0.5rem;
   }
 
   .nav-tabs .nav-link:not(.active, :hover) {
@@ -455,6 +463,18 @@
   /* Core writes the number of an inline row and its delete button in two lines. */
   .inline-row > .mb-2 + input + .text-end {
     margin-block-start: -2.25rem;
+  }
+  /* The search of a list is in the title of its card. */
+  .card-title .form-control {
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  /* The background of a badge depends on the style, and is pale with these names. So `text-white` cannot be white. */
+  .badge.bg-primary {
+    color: var(--badge-primary);
+  }
+  .badge:is([class*="text-bg-"], .bg-primary-lt, .bg-success, .bg-info, .bg-warning, .bg-danger) {
+    color: var(--_tone);
   }
   /* Words that a search has found */
   mark {
