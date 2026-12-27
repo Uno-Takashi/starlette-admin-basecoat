@@ -22,6 +22,10 @@ OTHERS += [
     "btn-outline-danger",
 ]
 SAMPLE = f"""<div class="card"><div class="card-body">
+    <ul class="nav nav-tabs">
+        <li class="nav-item"><a class="nav-link active" href="#sample">Tab</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sample">Tab</a></li>
+    </ul>
     <p>{"".join(f'<button class="btn {name}">Button</button> ' for name in ACCENTED + OTHERS)}</p>
     <p><a href="#sample">Link</a> <span class="badge bg-primary-lt">Text</span></p>
     <p class="text-primary">Text</p><p class="text-muted">Text</p>

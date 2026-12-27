@@ -209,6 +209,10 @@
     --_tone: var(--destructive-text);
   }
 
+  .nav-tabs .nav-link:not(.active, :hover) {
+    color: var(--muted-foreground);
+  }
+
   .breadcrumb-item > a {
     text-decoration: none;
 
@@ -368,6 +372,13 @@
       font-size: 0.8125rem;
     }
   }
+  /* Forced colours leave out the background of the current entry. */
+  @media (forced-colors: active) {
+    #sidebar a[aria-current="page"] {
+      border-inline-start: 0.25rem solid Highlight;
+    }
+  }
+
   /* The state is known before the scripts run, so the page does not jump. */
   .sidebar:not([data-sidebar-initialized]) {
     @media (width < 48rem) {
