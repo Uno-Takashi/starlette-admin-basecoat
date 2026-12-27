@@ -14,10 +14,6 @@ promises.
 - Every version of starlette-admin 1 from 1.0.5 is accepted, not only 1.0
 - An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 
-### Removed
-
-- The entry point `starlette_admin.themes`. starlette-admin does not read it
-
 ### Fixed
 
 - The menu for the colour scheme also works in browsers that refuse to store the choice. It then lasts until the next
@@ -42,6 +38,9 @@ promises.
 - With a colour such as `yellow` as the base, quiet text can be read
 - A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
 - The text of the button "Delete" can be read better in the dark scheme
+- The menus and dialogs of TinyMCE and of the JSON editor have the colours of the page
+- The button that closes a dialog or a message shows the keyboard focus
+- A page no longer glides to a link on it when the system asks for less motion
 
 ## 0.1.0 (2026-12-26)
 

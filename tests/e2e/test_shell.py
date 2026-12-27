@@ -356,6 +356,11 @@ def test_nothing_moves_for_users_who_asked_for_that(goto, path):
     assert page.evaluate(moving) == []
 
 
+def test_a_page_does_not_glide_for_users_who_asked_for_that(goto):
+    page = goto("sample/edit?pk=1")
+    assert page.evaluate("() => { scrollTo(0, 200); return scrollY; }") == 200
+
+
 def test_the_footer_of_a_page_is_below_the_content(goto):
     page = goto("widgets")
     # The place of the block `page_footer`
