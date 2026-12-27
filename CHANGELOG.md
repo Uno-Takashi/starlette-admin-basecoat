@@ -41,6 +41,8 @@ promises.
 - The menus and dialogs of TinyMCE and of the JSON editor have the colours of the page
 - The button that closes a dialog or a message shows the keyboard focus
 - A page no longer glides to a link on it when the system asks for less motion
+- With a colour as the base, the names of the tabs that are not open can be read in the light scheme
+- The current entry of the menu can be told in the contrast themes of a system
 
 ## 0.1.0 (2026-12-26)
 
