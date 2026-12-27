@@ -1,30 +1,35 @@
 # Contract: Public API
 
-Anything not listed here is internal and may change.
+Anything that is not listed here is internal and may change.
 
-```python
-from starlette_admin_basecoat import BasecoatTheme
+## `starlette_admin_basecoat.BasecoatTheme`
 
-Admin(engine, theme=BasecoatTheme(style="vega", accent="teal", base="slate", radius="0.5rem"))
-```
+All options are keywords and optional. Without any, the theme has Basecoat's own colours.
 
-## `BasecoatTheme`, keyword arguments only
+| Option | Type | Meaning |
+|---|---|---|
+| `style` | `"vega"`, `"nova"`, `"maia"`, `"lyra"`, `"mira"`, `"luma"`, `"sera"`, `"rhea"` | The style of Basecoat, `"vega"` by default |
+| `accent` | `str` | A colour of Tailwind for buttons, links and focus rings |
+| `base` | `str` | A colour of Tailwind for backgrounds, text and borders |
+| `radius` | `str` | Corners as a CSS length. Without it, those of the style |
+| `tokens` | `{"light": {...}, "dark": {...}}` | Single tokens of Basecoat by name, such as `{"light": {"primary": "#0f766e"}}` |
+| `color_scheme` | `"auto"`, `"light"`, `"dark"` | `"auto"` lets each user choose |
 
-| Option | Type | Default | Meaning |
-|---|---|---|---|
-| `style` | `"vega"`, `"nova"`, `"maia"`, `"lyra"`, `"mira"`, `"luma"`, `"sera"`, `"rhea"` | `"vega"` | Style of Basecoat |
-| `accent` | `str` | none | Tailwind colour for buttons, links and focus rings |
-| `base` | `str` | none | Tailwind grey for backgrounds, text and borders |
-| `radius` | `str` | that of the style | Corner radius as a CSS length |
-| `tokens` | `{"light": {...}, "dark": {...}}` | none | Single tokens of Basecoat |
-| `color_scheme` | `"auto"`, `"light"`, `"dark"` | `"auto"` | With `"auto"` each user chooses |
+A value that cannot be used raises `ThemeError`, a `ValueError`.
 
-A wrong value raises `ThemeError`, a `ValueError`.
-
-## For subclasses
-
-`BasecoatClasses` (class map) and `BasecoatIcons` (icon set), returned by `get_class_map()` and `get_icon_set()`.
+`BasecoatClasses` and `BasecoatIcons` are the class map and the icon set, for subclasses. `get_class_map()` and `get_icon_set()`
+return them.
 
 ## Templates
 
-The blocks of core's `base.html`, `layout.html` and `login.html` keep their names and their purpose.
+The blocks of core's `base.html`, `layout.html` and `login.html` keep their names and their purpose. A template of an
+application can extend `@theme/base.html`, `@theme/layout.html` and `@theme/login.html`.
+
+## Icons
+
+`lu lu-NAME` for the names in `frontend/icons.txt`. The classes of Font Awesome that core brings along keep working.
+
+## Tokens
+
+The tokens that `docs/options.md` lists, as an option and as variables such as `var(--primary)` in the stylesheet of an
+application. The variables `--tblr-*` and the stylesheets themselves are internal.

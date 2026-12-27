@@ -13,7 +13,7 @@ have a style. A test finds new ones.
 
 ## Basecoat's rules on Tabler's markup
 
-Basecoat and Tabler share thirteen class names and mean different things by them. A `btn` without a variant is filled in
+Basecoat and Tabler share some class names and mean different things by them. A `btn` without a variant is filled in
 Basecoat and quiet in Tabler; a `dropdown-menu` is the box around button and menu in one and the menu in the other.
 Variants are attributes in Basecoat (`data-variant="primary"`) and classes in Tabler (`btn-primary`).
 

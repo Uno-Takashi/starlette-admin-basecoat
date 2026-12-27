@@ -24,19 +24,6 @@ src/starlette_admin_basecoat/
 └── static/                          # styles, scripts
 frontend/                            # the build: styles, icons, colour scales, licences
 example/                             # an application with every page, field and widget
-scripts/                             # screenshots, class coverage, release
+scripts/                             # pictures, preview, class coverage, release
 tests/                               # unit, pages, browser
 ```
-
-## Pull Requests
-
-1. Example application and screenshots, with core's own theme as the baseline
-2. The build of the assets
-3. Theme class, shell and login page
-4. Compatibility styles
-5. Widgets and fields
-6. Options, colours and the eight styles
-7. Browser tests
-8. Every Python, the lowest versions and the wheel, with nox
-9. Documentation
-10. Release workflow and skills

@@ -10,18 +10,6 @@ metadata:
 The steps are those of "A release" in `docs/development.md`. **A version on PyPI can never be replaced**, so **ask** before §4
 and stop when anything is unclear. Commands run in the Dev Container.
 
-## Before the first release
-
-Skip this once <https://pypi.org/project/starlette-admin-basecoat/> exists. List what is still open and **ask**; the
-first two are up to the owner of the accounts:
-
-- The repository is public. The pictures and links on PyPI lead to GitHub.
-- PyPI has a pending publisher for the project, as "A release" describes.
-- The environment `pypi` of the repository is open to `main` only: `gh api
-  repos/{owner}/{repo}/environments/pypi/deployment-branch-policies --jq '.branch_policies[].name'`
-- `README.md` no longer says "Not released yet" and installs with `pip install starlette-admin-basecoat`. This belongs to
-  the pull request of §2.
-
 ## 1. Choose the version
 
 ```bash
