@@ -11,6 +11,7 @@ promises.
 
 - The files of the theme are in a folder of their own, `static/starlette_admin_basecoat/`. A `css/theme.css` in the
   `static_dir` of an application does not replace the theme's any more
+- An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 
 ### Removed
 
@@ -35,6 +36,11 @@ promises.
 - The search field of a detail page is no longer covered by its icon, and the hint in a field for several values is
   darker
 - The link "Skip to main content" is no longer behind the sidebar
+- With a light accent such as `lime` or `amber`, links can be read in the light scheme, and the text of a button under
+  the pointer with every accent
+- With a colour such as `yellow` as the base, quiet text can be read
+- A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`
+- The text of the button "Delete" can be read better in the dark scheme
 
 ## 0.1.0 (2026-12-26)
 

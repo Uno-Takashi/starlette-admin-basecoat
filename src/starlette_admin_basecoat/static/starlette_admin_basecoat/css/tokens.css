@@ -8,14 +8,18 @@
   --success: oklch(0.45 0.12 152);
   --warning: oklch(0.47 0.11 62);
   --info: oklch(0.46 0.16 255);
+  --link: var(--primary);
+  --primary-hover: color-mix(in oklab, var(--primary) 80%, transparent);
   --header-height: 3.5rem;
 }
 .dark {
   --muted-foreground: oklch(0.74 0 0);
-  --destructive-text: var(--destructive);
+  --destructive-text: color-mix(in oklab, var(--destructive) 70%, white);
   --success: oklch(0.8 0.15 152);
   --warning: oklch(0.83 0.14 80);
   --info: oklch(0.78 0.12 250);
+  /* An accent that carries white text is too dark for text on a dark card. */
+  --link: color-mix(in oklab, var(--primary) 65%, white);
 }
 
 :root {
@@ -38,10 +42,11 @@
   --tblr-control-font-size: var(--control-font-size);
   --tblr-focus-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   --tblr-focus-border-color: var(--ring);
-  --tblr-link-color: var(--primary);
+  --tblr-link-color: var(--link);
 
   --tblr-primary: var(--primary);
   --tblr-primary-fg: var(--primary-foreground);
+  --tblr-primary-hover: var(--primary-hover);
   --tblr-secondary: var(--muted-foreground);
   --tblr-success: var(--success);
   --tblr-warning: var(--warning);
@@ -70,8 +75,6 @@
 }
 .dark {
   --tblr-bg-forms: color-mix(in oklab, var(--card), var(--foreground) 5%);
-  /* An accent that carries white text is too dark for text on a dark card. */
-  --tblr-link-color: color-mix(in oklab, var(--primary) 65%, white);
   --tblr-blue: #51a2ff;
   --tblr-azure: #00bcff;
   --tblr-indigo: #7c86ff;

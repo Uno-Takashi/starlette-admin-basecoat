@@ -1,5 +1,7 @@
 """Dashboards: cards with figures, charts, and the colours that the documentation of starlette-admin names."""
 
+import re
+
 import pytest
 from playwright.sync_api import expect
 
@@ -44,6 +46,8 @@ def test_every_named_colour_can_be_read(goto, contrast, scheme):
     for name in BUTTONS.split():
         button = page.locator(f"button.btn-{name}")
         assert contrast(button) >= 4.5, name
+        button.hover()
+        assert contrast(button) >= 4.5, f"{name} under the pointer"
         assert "primary" in name or button.evaluate(look) != plain, name
 
 
@@ -53,13 +57,23 @@ def test_a_small_chart_has_the_colour_of_its_text(goto):
     line = card.locator(".apexcharts-area[stroke]:not([stroke=none])")
     area = card.locator(".apexcharts-area[fill]:not([fill=none])")
     text = "element => getComputedStyle(element).color"
-    for scheme in ("light", "dark"):
-        page.emulate_media(color_scheme=scheme)
-        expect(page.locator("html")).to_have_attribute("data-bs-theme", scheme)
+    for scheme in ("Light", "Dark"):
+        page.get_by_role("button", name="Colour scheme").click()
+        page.get_by_role("button", name=scheme).click()
         color = card.locator(".text-azure").evaluate(text)
         expect(line).to_have_css("stroke", color)
         # `color(srgb 0 0.4 0.6 / 0.16)`
         assert area.evaluate("path => getComputedStyle(path).fill").endswith("/ 0.16)")
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_the_script_for_charts_can_read_the_colours(goto, scheme):
+    """It makes the area below a line paler, which it can do with these notations only."""
+    page = goto("widgets", scheme)
+    names = TEXTS.split()[6:]
+    read = "names => names.map((name) => getComputedStyle(document.documentElement).getPropertyValue(`--tblr-${name}`))"
+    values = page.evaluate(read, names)
+    assert [value for value in values if not re.fullmatch(r"#\w{6}|rgb.*", value.strip())] == []
 
 
 def test_the_titles_of_a_dark_chart(goto):
