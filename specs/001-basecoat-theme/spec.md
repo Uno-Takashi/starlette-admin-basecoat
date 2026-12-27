@@ -1,6 +1,6 @@
 # Feature Specification: Basecoat theme for starlette-admin
 
-**Feature Branch**: `001-basecoat-theme` | **Created**: 2026-12-26 | **Status**: In progress
+**Feature Branch**: `001-basecoat-theme` | **Created**: 2026-12-26 | **Status**: Done
 
 **Input**: "A theme for starlette-admin in the design of Basecoat."
 

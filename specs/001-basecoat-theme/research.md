@@ -50,5 +50,5 @@ used. It handles focus, `inert` and the drawer on narrow screens.
 
 ## R4. Icons
 
-Core draws icons as `<i class="...">`. A stylesheet with one mask for each icon needs no change of a template. Only the
-icons that core and the theme name are included.
+Core draws icons as `<i class="...">`. A stylesheet with one mask for each icon needs no change of a template. The
+icons that core and the theme name are included, and those of `frontend/icons.txt` for applications.
