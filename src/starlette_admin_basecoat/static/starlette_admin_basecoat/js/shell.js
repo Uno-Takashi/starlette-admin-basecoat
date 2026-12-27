@@ -10,6 +10,10 @@
     sidebar.dataset.initialOpen = root.dataset.sidebar !== 'closed';
     addEventListener('load', () => requestAnimationFrame(() => root.setAttribute('data-ready', '')));
     narrow.addEventListener('change', reset);
+    // Basecoat leaves the page behind the open drawer to screen readers.
+    new MutationObserver(() => {
+      document.getElementById('content').inert = narrow.matches && sidebar.ariaHidden === 'false';
+    }).observe(sidebar, { attributeFilter: ['aria-hidden'] });
     // Back to a page that the browser has kept
     addEventListener('pageshow', (event) => event.persisted && reset());
     toggle.addEventListener('click', () => {
