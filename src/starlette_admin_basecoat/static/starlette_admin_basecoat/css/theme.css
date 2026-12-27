@@ -483,6 +483,24 @@
   .badge:is([class*="text-bg-"], .bg-primary-lt, .bg-success, .bg-info, .bg-warning, .bg-danger) {
     color: var(--_tone);
   }
+  /* Basecoat gives a heading and a button their own background and text. */
+  :is(th, .btn):is(.bg-success, .text-bg-success) {
+    background-color: var(--tblr-success);
+  }
+  :is(th, .btn):is(.bg-info, .text-bg-info) {
+    background-color: var(--tblr-info);
+  }
+  :is(th, .btn):is(.bg-warning, .text-bg-warning) {
+    background-color: var(--tblr-warning);
+  }
+  :is(th, .btn):is(.bg-danger, .text-bg-danger) {
+    background-color: var(--tblr-danger);
+  }
+  :is(th, .btn):is(
+    .bg-success, .bg-info, .bg-warning, .bg-danger, .text-bg-success, .text-bg-info, .text-bg-warning, .text-bg-danger
+  ) {
+    color: var(--tblr-bg-surface);
+  }
   /* Words that a search has found */
   mark {
     color: inherit;

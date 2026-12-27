@@ -64,6 +64,10 @@ promises.
 - A `badge` with a name of Tabler that has no colour here, such as `bg-secondary` or `bg-green`, can also be read with
   `text-white`, and `text-white` on a background of your own is white in the dark scheme too
 - Tabs that go on in a second line in a narrow window no longer lie on the fields or the card below them
+- The arrows that fold a JSON value in a list or on a detail page can be seen in the light scheme too, and show the
+  keyboard focus
+- A heading cell and a `btn` of an own page have a colour with `bg-success`, `bg-info`, `bg-warning` and `bg-danger`,
+  and their text can be read
 
 ## 0.1.0 (2026-12-26)
 
