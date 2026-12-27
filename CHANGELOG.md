@@ -60,6 +60,7 @@ promises.
 - Undo and Redo of TinyMCE are pale while there is nothing to undo
 - The text in the search field of a list looks like that of the other fields, also in the style `sera`
 - A text in the block `sidebar_footer` has the size and the edge of the menu
+- On a phone a screen reader no longer goes on into the page behind the open menu
 
 ## 0.1.0 (2026-12-26)
 
