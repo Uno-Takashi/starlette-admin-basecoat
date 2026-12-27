@@ -1,5 +1,9 @@
 # starlette-admin-basecoat
 
+[![CI](https://github.com/Uno-Takashi/starlette-admin-basecoat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/starlette-admin-basecoat/actions/workflows/ci.yml?query=branch%3Amain)
+[![PyPI](https://img.shields.io/pypi/v/starlette-admin-basecoat)](https://pypi.org/project/starlette-admin-basecoat/)
+[![Coverage](https://img.shields.io/endpoint?url=https://uno-takashi.github.io/starlette-admin-basecoat/coverage/badge.json)](https://uno-takashi.github.io/starlette-admin-basecoat/coverage/)
+
 A theme for [starlette-admin](https://github.com/jowilf/starlette-admin), the admin of Starlette and FastAPI
 applications, in the design of [Basecoat](https://basecoatui.com), which brings the looks of shadcn/ui to plain HTML.
 

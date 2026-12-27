@@ -10,11 +10,11 @@ license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Uno-Takashi" }]
 requires-python = ">=3.11"
-# The theme styles the markup of these versions. A new minor version is tested before it is allowed.
-dependencies = ["starlette-admin>=1.0.5,<1.1"]
+# The interface for themes belongs to starlette-admin 1.
+dependencies = ["starlette-admin>=1.0.5,<2"]
 keywords = ["starlette-admin", "starlette", "fastapi", "admin", "theme", "basecoat", "dashboard"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Web Environment",
     "Framework :: AsyncIO",
     "Framework :: FastAPI",
