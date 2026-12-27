@@ -1,7 +1,6 @@
 """The class map: where Basecoat's design wants another button than Tabler's.
 
-A plain `.btn` gets the look of Basecoat's outlined button. Which class name gets which look is in
-`frontend/class-map.mjs`.
+A plain `.btn` gets the look of Basecoat's outlined button.
 """
 
 from __future__ import annotations
